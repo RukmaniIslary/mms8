@@ -3,11 +3,10 @@ import { prisma } from '@/lib/db/prisma';
 import { getSessionFromRequest } from '@/lib/auth/session';
 import { generateShortId } from '@/lib/utils/shortId';
 
-const LPLAYGO_API_KEY = process.env.LPLAYGO_API_KEY || '';
+const LPLAYGO_API_KEY = process.env.LULU_API_KEY || process.env.LPLAYGO_API_KEY || '';
 
-// Known LuluStream API domains — used as fallback for Import All
-// The URL-based import detects the domain automatically from the pasted URL
-const LULU_DEFAULT_API_HOST = process.env.LULU_API_HOST || 'lplaygo.com';
+// Default host — override with LULU_API_HOST env var in Vercel if needed
+const LULU_DEFAULT_API_HOST = process.env.LULU_API_HOST || 'lulustream.com';
 
 function getLuluApiBase(host: string) {
   return `https://${host}/api`;
@@ -78,7 +77,7 @@ async function fetchFileInfo(fileCode: string, host: string): Promise<{ title: s
 export async function POST(req: NextRequest) {
   const session = await getSessionFromRequest(req);
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  if (!LPLAYGO_API_KEY) return NextResponse.json({ error: 'LPLAYGO_API_KEY not configured in Vercel environment variables.' }, { status: 500 });
+  if (!LPLAYGO_API_KEY) return NextResponse.json({ error: 'LULU_API_KEY not configured in Vercel environment variables.' }, { status: 500 });
 
   const body = await req.json();
   const { categoryId, status } = body;
@@ -113,7 +112,7 @@ export async function POST(req: NextRequest) {
     if (!allFiles.length) return NextResponse.json({ error: 'No files found in your account' }, { status: 404 });
 
     for (const f of allFiles) {
-      const url = f.link || `https://lplaygo.com/${f.file_code}`;
+      const url = f.link || `https://${LULU_DEFAULT_API_HOST}/${f.file_code}`;
       const title = cleanTitle(f.title);
       const thumbnail = f.thumbnail;
       try {
@@ -171,7 +170,7 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   const session = await getSessionFromRequest(req);
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  if (!LPLAYGO_API_KEY) return NextResponse.json({ configured: false, error: 'LPLAYGO_API_KEY not set' });
+  if (!LPLAYGO_API_KEY) return NextResponse.json({ configured: false, error: 'LULU_API_KEY not set' });
 
   try {
     const apiBase = getLuluApiBase(LULU_DEFAULT_API_HOST);
