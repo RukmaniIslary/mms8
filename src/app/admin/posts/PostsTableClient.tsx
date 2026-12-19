@@ -22,7 +22,9 @@ const inputStyle = { padding: '9px 14px', borderRadius: 8, border: '1.5px solid 
 
 export default function PostsTableClient({ initialPosts, total, page, pageSize, categories }: Props) {
   const [posts, setPosts] = useState(initialPosts);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
   const totalPages = Math.ceil(total / pageSize);
@@ -30,6 +32,7 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
   // Sync posts when server re-renders with new page data
   useEffect(() => {
     setPosts(initialPosts);
+    setSelected(new Set());
   }, [initialPosts]);
 
   function buildPageUrl(newPage: number) {
@@ -38,15 +41,60 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
     return `/admin/posts?${params.toString()}`;
   }
 
+  // ── Selection helpers ──
+  const allSelected = posts.length > 0 && posts.every(p => selected.has(p.id));
+  const someSelected = selected.size > 0;
+
+  function toggleAll() {
+    if (allSelected) {
+      setSelected(new Set());
+    } else {
+      setSelected(new Set(posts.map(p => p.id)));
+    }
+  }
+
+  function toggleOne(id: string) {
+    setSelected(prev => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  }
+
+  // ── Single delete ──
   async function handleDelete(id: string, title: string) {
     if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
     setDeleting(id);
     try {
       const res = await fetch(`/api/admin/posts/${id}`, { method: 'DELETE' });
-      if (res.ok) setPosts(prev => prev.filter(p => p.id !== id));
-      else alert('Delete failed');
+      if (res.ok) {
+        setPosts(prev => prev.filter(p => p.id !== id));
+        setSelected(prev => { const next = new Set(prev); next.delete(id); return next; });
+      } else alert('Delete failed');
     } catch { alert('Network error'); }
     finally { setDeleting(null); }
+  }
+
+  // ── Bulk delete ──
+  async function handleBulkDelete() {
+    const ids = Array.from(selected);
+    if (!confirm(`Delete ${ids.length} selected post${ids.length !== 1 ? 's' : ''}? This cannot be undone.`)) return;
+    setBulkDeleting(true);
+    try {
+      const res = await fetch('/api/admin/posts/bulk-delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids }),
+      });
+      if (res.ok) {
+        setPosts(prev => prev.filter(p => !selected.has(p.id)));
+        setSelected(new Set());
+      } else {
+        const data = await res.json();
+        alert(data.error || 'Bulk delete failed');
+      }
+    } catch { alert('Network error'); }
+    finally { setBulkDeleting(false); }
   }
 
   function handleSearch(e: React.FormEvent<HTMLFormElement>) {
@@ -97,6 +145,43 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
         </div>
       </div>
 
+      {/* Bulk action bar — shown only when items are selected */}
+      {someSelected && (
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12,
+          background: '#fff8f8', border: '1.5px solid #fecdd3', borderRadius: 10,
+          padding: '12px 18px',
+        }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#333' }}>
+            {selected.size} post{selected.size !== 1 ? 's' : ''} selected
+          </span>
+          <button
+            onClick={handleBulkDelete}
+            disabled={bulkDeleting}
+            style={{
+              padding: '8px 20px', borderRadius: 8, border: 'none',
+              background: bulkDeleting ? '#e0e0e0' : '#e50935',
+              color: bulkDeleting ? '#aaa' : '#fff',
+              fontSize: 13, fontWeight: 700, cursor: bulkDeleting ? 'not-allowed' : 'pointer',
+              display: 'flex', alignItems: 'center', gap: 7,
+            }}
+          >
+            {bulkDeleting ? (
+              <>
+                <span style={{ display: 'inline-block', width: 12, height: 12, border: '2px solid rgba(255,255,255,0.4)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
+                Deleting…
+              </>
+            ) : `🗑 Delete ${selected.size} selected`}
+          </button>
+          <button
+            onClick={() => setSelected(new Set())}
+            style={{ padding: '8px 14px', borderRadius: 8, border: '1.5px solid #e0e0e0', background: '#fff', fontSize: 13, fontWeight: 600, color: '#888', cursor: 'pointer' }}
+          >
+            Cancel
+          </button>
+        </div>
+      )}
+
       {/* Table */}
       <div style={{ background: '#fff', borderRadius: 12, border: '1.5px solid #e8e8e8', overflow: 'hidden' }}>
         {posts.length === 0 ? (
@@ -109,6 +194,16 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
             <table className="admin-table">
               <thead>
                 <tr>
+                  {/* Select-all checkbox */}
+                  <th style={{ width: 40, textAlign: 'center' }}>
+                    <input
+                      type="checkbox"
+                      checked={allSelected}
+                      onChange={toggleAll}
+                      title="Select all on this page"
+                      style={{ width: 16, height: 16, cursor: 'pointer', accentColor: '#e50935' }}
+                    />
+                  </th>
                   {['Post', 'Category', 'Status', 'Views', 'Clicks', 'Date', 'Actions'].map(h => (
                     <th key={h}>{h}</th>
                   ))}
@@ -116,10 +211,17 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
               </thead>
               <tbody>
                 {posts.map(post => (
-                  <tr key={post.id}>
+                  <tr key={post.id} style={{ background: selected.has(post.id) ? '#fff8f8' : undefined }}>
+                    <td style={{ textAlign: 'center' }}>
+                      <input
+                        type="checkbox"
+                        checked={selected.has(post.id)}
+                        onChange={() => toggleOne(post.id)}
+                        style={{ width: 16, height: 16, cursor: 'pointer', accentColor: '#e50935' }}
+                      />
+                    </td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        {/* Fixed size thumbnail - never grows */}
                         <div style={{ width: 72, height: 48, borderRadius: 6, background: '#f5f5f5', flexShrink: 0, overflow: 'hidden' }}>
                           <img src={post.thumbnailUrl} alt=""
                             style={{ width: 72, height: 48, objectFit: 'cover', display: 'block' }}
@@ -186,6 +288,8 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
           </Link>
         </div>
       )}
+
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
