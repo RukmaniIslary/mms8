@@ -1,79 +1,90 @@
 'use client';
 
-import { useRouter, useSearchParams, usePathname } from 'next/navigation';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useSearchParams, usePathname } from 'next/navigation';
+import Link from 'next/link';
 
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
 }
 
+function buildUrl(pathname: string, searchParams: URLSearchParams, page: number) {
+  const params = new URLSearchParams(searchParams.toString());
+  params.set('page', String(page));
+  return `${pathname}?${params.toString()}`;
+}
+
 export default function Pagination({ currentPage, totalPages }: PaginationProps) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   if (totalPages <= 1) return null;
 
-  function goToPage(page: number) {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set('page', String(page));
-    router.push(`${pathname}?${params.toString()}`);
-  }
-
+  // Build page number list: always show 1–6 then NEXT, or smart window
   const pages: (number | '...')[] = [];
-  if (totalPages <= 7) {
+  if (totalPages <= 8) {
     for (let i = 1; i <= totalPages; i++) pages.push(i);
   } else {
     pages.push(1);
-    if (currentPage > 3) pages.push('...');
-    for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {
-      pages.push(i);
-    }
-    if (currentPage < totalPages - 2) pages.push('...');
+    if (currentPage > 4) pages.push('...');
+    const start = Math.max(2, currentPage - 2);
+    const end = Math.min(totalPages - 1, currentPage + 2);
+    for (let i = start; i <= end; i++) pages.push(i);
+    if (currentPage < totalPages - 3) pages.push('...');
     pages.push(totalPages);
   }
 
-  return (
-    <div className="flex items-center justify-center gap-2 mt-10">
-      <button
-        onClick={() => goToPage(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ background: '#17171D', border: '1px solid #2A2A35', color: '#9CA3AF' }}
-      >
-        <ChevronLeft size={16} /> Prev
-      </button>
+  const btnBase: React.CSSProperties = {
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    minWidth: 36, height: 36, padding: '0 10px',
+    borderRadius: 6, fontSize: 13, fontWeight: 700,
+    border: '1.5px solid #e0e0e0', background: '#fff', color: '#444',
+    textDecoration: 'none', cursor: 'pointer',
+    transition: 'all .15s',
+  };
 
-      {pages.map((page, i) =>
-        page === '...' ? (
-          <span key={`ellipsis-${i}`} className="px-2 text-gray-600">
-            ...
-          </span>
+  const activeBtn: React.CSSProperties = {
+    ...btnBase,
+    background: '#e50935', color: '#fff', border: '1.5px solid #e50935',
+  };
+
+  const disabledBtn: React.CSSProperties = {
+    ...btnBase,
+    color: '#ccc', border: '1.5px solid #eee', pointerEvents: 'none', cursor: 'default',
+  };
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 5, marginTop: 36 }}>
+      {/* Prev */}
+      {currentPage === 1 ? (
+        <span style={disabledBtn}>‹ Prev</span>
+      ) : (
+        <Link href={buildUrl(pathname, searchParams, currentPage - 1)} style={btnBase}>‹ Prev</Link>
+      )}
+
+      {/* Page numbers */}
+      {pages.map((p, i) =>
+        p === '...' ? (
+          <span key={`dots-${i}`} style={{ ...btnBase, border: 'none', background: 'none', color: '#aaa', cursor: 'default' }}>…</span>
         ) : (
-          <button
-            key={page}
-            onClick={() => goToPage(page as number)}
-            className="w-9 h-9 rounded-lg text-sm font-medium transition-all"
-            style={
-              page === currentPage
-                ? { background: '#E50935', color: '#fff' }
-                : { background: '#17171D', border: '1px solid #2A2A35', color: '#9CA3AF' }
-            }
+          <Link
+            key={p}
+            href={buildUrl(pathname, searchParams, p as number)}
+            style={p === currentPage ? activeBtn : btnBase}
           >
-            {page}
-          </button>
+            {p}
+          </Link>
         )
       )}
 
-      <button
-        onClick={() => goToPage(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ background: '#17171D', border: '1px solid #2A2A35', color: '#9CA3AF' }}
-      >
-        Next <ChevronRight size={16} />
-      </button>
+      {/* Next */}
+      {currentPage === totalPages ? (
+        <span style={disabledBtn}>Next ›</span>
+      ) : (
+        <Link href={buildUrl(pathname, searchParams, currentPage + 1)} style={{ ...btnBase, fontWeight: 800 }}>
+          NEXT <span style={{ fontSize: 15 }}>»</span>
+        </Link>
+      )}
     </div>
   );
 }

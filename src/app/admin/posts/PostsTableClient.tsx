@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils/date';
+import AdminPagination from '@/components/admin/AdminPagination';
 
 interface Post {
   id: string; title: string; slug: string; shortId: string; status: string;
@@ -271,23 +272,7 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
       </div>
 
       {/* Pagination */}
-      {totalPages > 1 && (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 20 }}>
-          <Link href={buildPageUrl(page - 1)}
-            aria-disabled={page === 1}
-            onClick={e => page === 1 && e.preventDefault()}
-            style={{ padding: '8px 16px', borderRadius: 8, border: '1.5px solid #e0e0e0', fontSize: 13, fontWeight: 600, color: page === 1 ? '#ccc' : '#555', pointerEvents: page === 1 ? 'none' : 'auto', background: '#fff' }}>
-            Previous
-          </Link>
-          <span style={{ fontSize: 13, color: '#999' }}>Page {page} of {totalPages}</span>
-          <Link href={buildPageUrl(page + 1)}
-            aria-disabled={page === totalPages}
-            onClick={e => page === totalPages && e.preventDefault()}
-            style={{ padding: '8px 16px', borderRadius: 8, border: '1.5px solid #e0e0e0', fontSize: 13, fontWeight: 600, color: page === totalPages ? '#ccc' : '#555', pointerEvents: page === totalPages ? 'none' : 'auto', background: '#fff' }}>
-            Next
-          </Link>
-        </div>
-      )}
+      <AdminPagination page={page} totalPages={totalPages} buildUrl={buildPageUrl} />
 
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
