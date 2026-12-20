@@ -6,7 +6,7 @@ import { formatDistanceToNow } from '@/lib/utils/date';
 interface Props {
   post: {
     id: string; title: string; slug: string; thumbnailUrl: string;
-    views: number; isFeatured: boolean;
+    views: number; displayViews: number; isFeatured: boolean;
     publishedAt: Date | string | null; createdAt: Date | string;
     category: { name: string; slug: string };
   };
@@ -61,7 +61,7 @@ export default function PostCard({ post }: Props) {
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
             <circle cx="12" cy="12" r="3"/>
           </svg>
-          {formatViews(post.views)}
+          {formatViews(post.displayViews)}
         </span>
 
         {/* Featured badge — top left */}

@@ -3,6 +3,11 @@ import { prisma } from '@/lib/db/prisma';
 import { postSchema } from '@/lib/validation/schemas';
 import { getSessionFromRequest } from '@/lib/auth/session';
 import { generateShortId } from '@/lib/utils/shortId';
+
+// Random display view count between 1K and 50K for a fresh post
+function randomDisplayViews() {
+  return Math.floor(Math.random() * 49000) + 1000;
+}
 import { validateImageUrl, validateExternalUrl } from '@/lib/security/urlValidator';
 
 const PAGE_SIZE = 20;
@@ -107,6 +112,7 @@ export async function POST(req: NextRequest) {
       categoryId: data.categoryId,
       isFeatured: data.isFeatured || false,
       showOnHome: data.showOnHome !== false,
+      displayViews: randomDisplayViews(),
       status: data.status || 'DRAFT',
       publishedAt: data.status === 'PUBLISHED' ? new Date() : null,
       tags: {

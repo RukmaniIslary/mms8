@@ -18,7 +18,10 @@ export async function recordPostView(postId: string, visitorKey: string): Promis
 
   await Promise.all([
     prisma.postView.create({ data: { postId } }),
-    prisma.post.update({ where: { id: postId }, data: { views: { increment: 1 } } }),
+    prisma.post.update({
+      where: { id: postId },
+      data: { views: { increment: 1 }, displayViews: { increment: 1 } },
+    }),
   ]);
 }
 

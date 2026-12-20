@@ -3,6 +3,10 @@ import { prisma } from '@/lib/db/prisma';
 import { getSessionFromRequest } from '@/lib/auth/session';
 import { generateShortId } from '@/lib/utils/shortId';
 
+function randomDisplayViews() {
+  return Math.floor(Math.random() * 49000) + 1000;
+}
+
 const LPLAYGO_API_KEY = process.env.LULU_API_KEY || process.env.LPLAYGO_API_KEY || '';
 
 // Default host — override with LULU_API_HOST env var in Vercel if needed
@@ -121,7 +125,7 @@ export async function POST(req: NextRequest) {
         if (existing) { results.push({ url, success: false, title, error: 'Already imported' }); continue; }
         const slug = await uniqueSlug(generateSlug(title));
         await prisma.post.create({
-          data: { title, slug, shortId: generateShortId(), thumbnailUrl: thumbnail, externalUrl: url, categoryId, isFeatured: false, showOnHome, status: status || 'PUBLISHED', publishedAt: (status || 'PUBLISHED') === 'PUBLISHED' ? new Date() : null, description: null },
+          data: { title, slug, shortId: generateShortId(), thumbnailUrl: thumbnail, externalUrl: url, categoryId, isFeatured: false, showOnHome, displayViews: randomDisplayViews(), status: status || 'PUBLISHED', publishedAt: (status || 'PUBLISHED') === 'PUBLISHED' ? new Date() : null, description: null },
         });
         results.push({ url, success: true, title });
       } catch (err: unknown) {
@@ -148,7 +152,7 @@ export async function POST(req: NextRequest) {
         if (existing) { results.push({ url, success: false, title, error: 'Already imported' }); continue; }
         const slug = await uniqueSlug(generateSlug(title));
         await prisma.post.create({
-          data: { title, slug, shortId: generateShortId(), thumbnailUrl: thumbnail, externalUrl: url, categoryId, isFeatured: false, showOnHome, status: status || 'PUBLISHED', publishedAt: (status || 'PUBLISHED') === 'PUBLISHED' ? new Date() : null, description: null },
+          data: { title, slug, shortId: generateShortId(), thumbnailUrl: thumbnail, externalUrl: url, categoryId, isFeatured: false, showOnHome, displayViews: randomDisplayViews(), status: status || 'PUBLISHED', publishedAt: (status || 'PUBLISHED') === 'PUBLISHED' ? new Date() : null, description: null },
         });
         results.push({ url, success: true, title });
       } catch (err: unknown) {

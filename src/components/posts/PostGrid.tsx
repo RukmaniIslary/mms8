@@ -8,6 +8,7 @@ interface Post {
   slug: string;
   thumbnailUrl: string;
   views: number;
+  displayViews: number;
   isFeatured: boolean;
   publishedAt: Date | string | null;
   createdAt: Date | string;
