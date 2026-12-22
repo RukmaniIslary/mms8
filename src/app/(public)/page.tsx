@@ -52,7 +52,7 @@ export default async function HomePage() {
     <div style={{ background: '#f7f7f7', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <div style={{ background: '#0a0a14', padding: '80px 20px', overflow: 'hidden', position: 'relative', minHeight: 380 }}>
+      <div style={{ background: '#0a0a14', padding: 'clamp(40px, 8vw, 80px) 20px', overflow: 'hidden', position: 'relative', minHeight: 380 }}>
 
         {/* Animated stripes background */}
         <HeroStripes posts={heroPosts} />

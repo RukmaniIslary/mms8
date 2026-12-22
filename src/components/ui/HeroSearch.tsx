@@ -13,38 +13,88 @@ export default function HeroSearch() {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ maxWidth: 600, margin: '0 auto', position: 'relative', zIndex: 2 }}>
-      <div style={{ display: 'flex', alignItems: 'center', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(12px)', border: '1.5px solid rgba(255,255,255,0.18)', borderRadius: 50, padding: '6px 6px 6px 24px', gap: 8 }}>
-        {/* Search icon */}
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" style={{ flexShrink: 0 }}>
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
+    <>
+      <style>{`
+        .hero-search-wrap {
+          max-width: 600px;
+          margin: 0 auto;
+          position: relative;
+          z-index: 2;
+          padding: 0 16px;
+        }
+        .hero-search-inner {
+          display: flex;
+          align-items: center;
+          background: rgba(255,255,255,0.08);
+          backdrop-filter: blur(12px);
+          border: 1.5px solid rgba(255,255,255,0.18);
+          border-radius: 50px;
+          padding: 6px 6px 6px 20px;
+          gap: 8px;
+        }
+        .hero-search-input {
+          flex: 1;
+          min-width: 0;
+          background: none;
+          border: none;
+          outline: none;
+          font-size: 15px;
+          color: #fff;
+          caret-color: #fff;
+        }
+        .hero-search-input::placeholder { color: rgba(255,255,255,0.45); }
+        .hero-search-btn {
+          flex-shrink: 0;
+          background: linear-gradient(135deg, #EC4899, #8B5CF6);
+          color: #fff;
+          border: none;
+          border-radius: 50px;
+          padding: 11px 24px;
+          font-size: 14px;
+          font-weight: 800;
+          cursor: pointer;
+          white-space: nowrap;
+          box-shadow: 0 4px 14px rgba(139,92,246,0.4);
+        }
+        @media (max-width: 480px) {
+          .hero-search-inner {
+            flex-direction: column;
+            align-items: stretch;
+            border-radius: 16px;
+            padding: 14px 16px;
+            gap: 12px;
+          }
+          .hero-search-icon { display: none; }
+          .hero-search-input {
+            font-size: 16px;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+          }
+          .hero-search-btn {
+            padding: 13px;
+            font-size: 15px;
+            text-align: center;
+          }
+        }
+      `}</style>
 
-        <input
-          type="text"
-          value={q}
-          onChange={e => setQ(e.target.value)}
-          placeholder="Search videos, tags..."
-          style={{
-            flex: 1, background: 'none', border: 'none', outline: 'none',
-            fontSize: 15, color: '#fff', caretColor: '#fff',
-          }}
-        />
-
-        <button
-          type="submit"
-          style={{
-            flexShrink: 0,
-            background: 'linear-gradient(135deg, #EC4899, #8B5CF6)',
-            color: '#fff', border: 'none', borderRadius: 50,
-            padding: '11px 28px', fontSize: 14, fontWeight: 800,
-            cursor: 'pointer', whiteSpace: 'nowrap',
-            boxShadow: '0 4px 14px rgba(139,92,246,0.4)',
-          }}
-        >
-          Search
-        </button>
-      </div>
-    </form>
+      <form onSubmit={handleSubmit} className="hero-search-wrap">
+        <div className="hero-search-inner">
+          <svg className="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" style={{ flexShrink: 0 }}>
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            value={q}
+            onChange={e => setQ(e.target.value)}
+            placeholder="Search videos, tags..."
+            className="hero-search-input"
+          />
+          <button type="submit" className="hero-search-btn">
+            Search
+          </button>
+        </div>
+      </form>
+    </>
   );
 }
