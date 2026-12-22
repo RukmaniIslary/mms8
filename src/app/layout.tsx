@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     url: BASE_URL,
     title: 'MMSVault – Trending Adult Media Directory',
     description: 'Browse trending and latest viral MMS videos on MMSVault. Adults only.',
-    images: [{ url: '/og-default.jpg', width: 1200, height: 630, alt: 'MMSVault' }],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'MMSVault' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'MMSVault – Trending Adult Media Directory',
     description: 'Browse trending and latest viral MMS videos on MMSVault.',
-    images: ['/og-default.jpg'],
+    images: ['/opengraph-image'],
   },
   icons: {
     icon: '/favicon.svg',
