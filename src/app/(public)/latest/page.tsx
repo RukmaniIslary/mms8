@@ -5,7 +5,14 @@ import { Suspense } from 'react';
 import Pagination from '@/components/ui/Pagination';
 
 const PAGE_SIZE = 24;
-export const metadata: Metadata = { title: 'Latest Posts – MMSVault' };
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://mmsvault.site';
+export const metadata: Metadata = {
+  title: 'Latest Posts – MMSVault',
+  description: 'Browse the latest viral MMS videos and adult media on MMSVault.',
+  alternates: { canonical: `${BASE_URL}/latest` },
+  openGraph: { type: 'website', siteName: 'MMSVault', url: `${BASE_URL}/latest`, title: 'Latest Posts – MMSVault', description: 'Browse the latest viral MMS videos on MMSVault.' },
+  twitter: { card: 'summary_large_image', title: 'Latest Posts – MMSVault', description: 'Browse the latest viral MMS videos on MMSVault.' },
+};
 
 interface Props { searchParams: Promise<{ page?: string; featured?: string }>; }
 

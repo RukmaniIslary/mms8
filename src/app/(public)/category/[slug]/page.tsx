@@ -14,7 +14,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cat = await prisma.category.findUnique({ where: { slug } });
   if (!cat) return { title: 'Category Not Found' };
-  return { title: `${cat.name} – MMSVault`, description: cat.description || `Browse ${cat.name} posts` };
+  const url = `${process.env.NEXT_PUBLIC_APP_URL || 'https://mmsvault.site'}/category/${slug}`;
+  const description = cat.description || `Browse ${cat.name} videos on MMSVault – trending adult media directory.`;
+  return {
+    title: `${cat.name} Videos – MMSVault`,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website',
+      siteName: 'MMSVault',
+      url,
+      title: `${cat.name} Videos – MMSVault`,
+      description,
+      ...(cat.imageUrl ? { images: [{ url: cat.imageUrl, alt: cat.name }] } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${cat.name} Videos – MMSVault`,
+      description,
+    },
+  };
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {

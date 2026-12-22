@@ -2,17 +2,31 @@ import type { Metadata } from 'next';
 import './globals.css';
 import AgeGate from '@/components/layout/AgeGate';
 
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://mmsvault.site';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(BASE_URL),
   title: {
     default: 'MMSVault – Trending Adult Media Directory',
     template: '%s | MMSVault',
   },
-  description:
-    'MMSVault – the premier 18+ adult media directory. Browse trending and latest viral content. Adults only.',
+  description: 'MMSVault – the premier 18+ adult media directory. Browse trending and latest viral MMS videos. Adults only.',
+  keywords: ['MMS', 'viral videos', 'adult media', 'trending videos', 'leaked videos', 'MMSVault'],
   robots: { index: true, follow: true },
+  alternates: { canonical: BASE_URL },
   openGraph: {
     type: 'website',
     siteName: 'MMSVault',
+    url: BASE_URL,
+    title: 'MMSVault – Trending Adult Media Directory',
+    description: 'Browse trending and latest viral MMS videos on MMSVault. Adults only.',
+    images: [{ url: '/og-default.jpg', width: 1200, height: 630, alt: 'MMSVault' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MMSVault – Trending Adult Media Directory',
+    description: 'Browse trending and latest viral MMS videos on MMSVault.',
+    images: ['/og-default.jpg'],
   },
   icons: {
     icon: '/favicon.svg',
