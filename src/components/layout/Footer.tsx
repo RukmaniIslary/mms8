@@ -3,6 +3,7 @@ import Link from 'next/link';
 export default function Footer() {
   return (
     <footer style={{ background: '#0d2a1a', color: '#fff', marginTop: 72 }}>
+      <style>{`.footer-link:hover { color: #64e3a1 !important; }`}</style>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '52px 20px 28px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 40, marginBottom: 36 }}>
           <div>
@@ -33,9 +34,7 @@ export default function Footer() {
           <div>
             <h4 style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1.5, color: '#64e3a1', marginBottom: 16 }}>Browse</h4>
             {[{ label: 'Home', href: '/' }, { label: 'Trending', href: '/trending' }, { label: 'Latest', href: '/latest' }].map(item => (
-              <Link key={item.href} href={item.href} style={{ display: 'block', fontSize: 14, color: '#7aad90', marginBottom: 10 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#64e3a1'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#7aad90'; }}>
+              <Link key={item.href} href={item.href} className="footer-link" style={{ display: 'block', fontSize: 14, color: '#7aad90', marginBottom: 10 }}>
                 {item.label}
               </Link>
             ))}
@@ -50,9 +49,7 @@ export default function Footer() {
               { label: 'Contact Us', href: '/contact' },
               { label: 'About', href: '/about' },
             ].map(item => (
-              <Link key={item.href} href={item.href} style={{ display: 'block', fontSize: 14, color: '#7aad90', marginBottom: 10 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#64e3a1'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#7aad90'; }}>
+              <Link key={item.href} href={item.href} className="footer-link" style={{ display: 'block', fontSize: 14, color: '#7aad90', marginBottom: 10 }}>
                 {item.label}
               </Link>
             ))}
