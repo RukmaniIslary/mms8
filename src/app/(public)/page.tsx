@@ -68,7 +68,7 @@ export default async function HomePage() {
             <span style={{ color: '#e50914' }}>MMS</span>
           </h1>
           <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.75)', maxWidth: 480, margin: '0 auto 32px', lineHeight: 1.7 }}>
-            Discover the hottest trending viral content. Updated daily.
+            Desi Viral MMS Videos. Updated daily.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 36 }}>
             <Link href="/trending" className="btn-primary">View Trending</Link>
