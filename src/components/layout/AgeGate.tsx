@@ -30,21 +30,21 @@ export default function AgeGate({ children }: { children: React.ReactNode }) {
       }}>
         <div style={{
           background: '#fff',
-          border: '2px solid #d4edd9',
+          border: '2px solid #e8e8e8',
           borderRadius: 20,
           padding: '40px 32px',
           maxWidth: 440,
           width: '100%',
           textAlign: 'center',
-          boxShadow: '0 20px 60px rgba(100,227,161,.18)',
+          boxShadow: '0 20px 60px rgba(229,9,20,.18)',
         }}>
           {/* Icon */}
           <div style={{
             width: 72, height: 72, borderRadius: '50%',
-            background: 'linear-gradient(135deg, #64e3a1, #3ecf82)',
+            background: 'linear-gradient(135deg, #e50914, #c0070f)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 20px',
-            boxShadow: '0 8px 24px rgba(100,227,161,.35)',
+            boxShadow: '0 8px 24px rgba(229,9,20,.35)',
           }}>
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -56,7 +56,7 @@ export default function AgeGate({ children }: { children: React.ReactNode }) {
           {/* Badge */}
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
-            background: '#64e3a1', color: '#0d2a1a',
+            background: '#e50914', color: '#1a1a1a',
             padding: '5px 16px', borderRadius: 25,
             fontSize: 13, fontWeight: 900, letterSpacing: 1,
             marginBottom: 20,
@@ -77,16 +77,16 @@ export default function AgeGate({ children }: { children: React.ReactNode }) {
             <button onClick={handleConfirm} style={{
               width: '100%', padding: '14px',
               borderRadius: 12, border: 'none',
-              background: 'linear-gradient(135deg, #64e3a1, #3ecf82)',
-              color: '#0d2a1a',
+              background: 'linear-gradient(135deg, #e50914, #c0070f)',
+              color: '#1a1a1a',
               fontSize: 15, fontWeight: 800, cursor: 'pointer',
-              boxShadow: '0 4px 16px rgba(100,227,161,.4)',
+              boxShadow: '0 4px 16px rgba(229,9,20,.4)',
             }}>
               I am 18 or older – Enter
             </button>
             <button onClick={handleDecline} style={{
               width: '100%', padding: '14px',
-              borderRadius: 12, border: '1.5px solid #d4edd9',
+              borderRadius: 12, border: '1.5px solid #e8e8e8',
               background: '#fff', color: '#888',
               fontSize: 15, fontWeight: 500, cursor: 'pointer',
             }}>
@@ -96,9 +96,9 @@ export default function AgeGate({ children }: { children: React.ReactNode }) {
 
           <p style={{ marginTop: 20, fontSize: 12, color: '#aaa' }}>
             By entering you agree to our{' '}
-            <a href="/terms" style={{ textDecoration: 'underline', color: '#3ecf82' }}>Terms of Service</a>
+            <a href="/terms" style={{ textDecoration: 'underline', color: '#c0070f' }}>Terms of Service</a>
             {' '}and{' '}
-            <a href="/privacy" style={{ textDecoration: 'underline', color: '#3ecf82' }}>Privacy Policy</a>.
+            <a href="/privacy" style={{ textDecoration: 'underline', color: '#c0070f' }}>Privacy Policy</a>.
           </p>
         </div>
       </div>

@@ -46,11 +46,11 @@ export default function ReportModal({ postId, onClose }: Props) {
 
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)' }}>
-      <div style={{ maxWidth: 460, width: '100%', borderRadius: 20, border: '1.5px solid #d4edd9', padding: 28, background: '#fff', boxShadow: '0 20px 60px rgba(100,227,161,.15)' }}>
+      <div style={{ maxWidth: 460, width: '100%', borderRadius: 20, border: '1.5px solid #e8e8e8', padding: 28, background: '#fff', boxShadow: '0 20px 60px rgba(229,9,20,.15)' }}>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Flag size={18} style={{ color: '#3ecf82' }} />
+            <Flag size={18} style={{ color: '#c0070f' }} />
             <h2 style={{ fontSize: 17, fontWeight: 800, color: '#111' }}>Report Content</h2>
           </div>
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#aaa', display: 'flex' }}>
@@ -60,12 +60,12 @@ export default function ReportModal({ postId, onClose }: Props) {
 
         {submitted ? (
           <div style={{ textAlign: 'center', padding: '24px 0' }}>
-            <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#edfaf4', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-              <AlertTriangle size={24} style={{ color: '#3ecf82' }} />
+            <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#fff0f1', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+              <AlertTriangle size={24} style={{ color: '#c0070f' }} />
             </div>
             <h3 style={{ fontWeight: 700, color: '#111', marginBottom: 8 }}>Report Submitted</h3>
             <p style={{ color: '#888', fontSize: 14 }}>Our team will review this content promptly.</p>
-            <button onClick={onClose} style={{ marginTop: 20, padding: '10px 24px', borderRadius: 12, fontWeight: 700, color: '#0d2a1a', fontSize: 14, background: '#64e3a1', border: 'none', cursor: 'pointer' }}>
+            <button onClick={onClose} style={{ marginTop: 20, padding: '10px 24px', borderRadius: 12, fontWeight: 700, color: '#1a1a1a', fontSize: 14, background: '#e50914', border: 'none', cursor: 'pointer' }}>
               Close
             </button>
           </div>
@@ -78,11 +78,11 @@ export default function ReportModal({ postId, onClose }: Props) {
                   <label key={r.value} style={{
                     display: 'flex', alignItems: 'center', gap: 12,
                     padding: '11px 14px', borderRadius: 10, cursor: 'pointer',
-                    background: reason === r.value ? '#edfaf4' : '#f9fdfb',
-                    border: reason === r.value ? '1.5px solid #64e3a1' : '1.5px solid #d4edd9',
+                    background: reason === r.value ? '#fff0f1' : '#f8f8f8',
+                    border: reason === r.value ? '1.5px solid #e50914' : '1.5px solid #e8e8e8',
                     transition: 'all .15s',
                   }}>
-                    <input type="radio" name="reason" value={r.value} checked={reason === r.value} onChange={e => setReason(e.target.value)} style={{ accentColor: '#3ecf82' }} />
+                    <input type="radio" name="reason" value={r.value} checked={reason === r.value} onChange={e => setReason(e.target.value)} style={{ accentColor: '#c0070f' }} />
                     <span style={{ fontSize: 14, color: '#333' }}>{r.label}</span>
                   </label>
                 ))}
@@ -93,19 +93,19 @@ export default function ReportModal({ postId, onClose }: Props) {
               <label style={{ fontSize: 13, color: '#888', display: 'block', marginBottom: 8 }}>Additional details (optional)</label>
               <textarea value={description} onChange={e => setDescription(e.target.value)} rows={3} maxLength={1000}
                 placeholder="Provide more context..."
-                style={{ width: '100%', padding: '10px 13px', borderRadius: 10, fontSize: 14, color: '#111', background: '#f9fdfb', border: '1.5px solid #d4edd9', outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
-                onFocus={e => { e.target.style.borderColor = '#64e3a1'; }}
-                onBlur={e => { e.target.style.borderColor = '#d4edd9'; }}
+                style={{ width: '100%', padding: '10px 13px', borderRadius: 10, fontSize: 14, color: '#111', background: '#f8f8f8', border: '1.5px solid #e8e8e8', outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
+                onFocus={e => { e.target.style.borderColor = '#e50914'; }}
+                onBlur={e => { e.target.style.borderColor = '#e8e8e8'; }}
               />
             </div>
 
             {error && <p style={{ fontSize: 13, color: '#e50935', fontWeight: 600 }}>{error}</p>}
 
             <div style={{ display: 'flex', gap: 10 }}>
-              <button type="button" onClick={onClose} style={{ flex: 1, padding: '11px', borderRadius: 10, fontSize: 14, fontWeight: 600, color: '#888', background: '#fff', border: '1.5px solid #d4edd9', cursor: 'pointer' }}>
+              <button type="button" onClick={onClose} style={{ flex: 1, padding: '11px', borderRadius: 10, fontSize: 14, fontWeight: 600, color: '#888', background: '#fff', border: '1.5px solid #e8e8e8', cursor: 'pointer' }}>
                 Cancel
               </button>
-              <button type="submit" disabled={loading} style={{ flex: 1, padding: '11px', borderRadius: 10, fontSize: 14, fontWeight: 800, color: '#0d2a1a', background: loading ? '#d4edd9' : '#64e3a1', border: 'none', cursor: loading ? 'not-allowed' : 'pointer' }}>
+              <button type="submit" disabled={loading} style={{ flex: 1, padding: '11px', borderRadius: 10, fontSize: 14, fontWeight: 800, color: '#1a1a1a', background: loading ? '#e8e8e8' : '#e50914', border: 'none', cursor: loading ? 'not-allowed' : 'pointer' }}>
                 {loading ? 'Submitting...' : 'Submit Report'}
               </button>
             </div>

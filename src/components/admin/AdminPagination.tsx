@@ -33,7 +33,7 @@ export default function AdminPagination({ page, totalPages, buildUrl }: Props) {
   };
 
   const active: React.CSSProperties = {
-    ...base, background: '#64e3a1', color: '#fff', border: '1.5px solid #64e3a1',
+    ...base, background: '#e50914', color: '#fff', border: '1.5px solid #e50914',
   };
 
   const disabled: React.CSSProperties = {

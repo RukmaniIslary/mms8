@@ -25,7 +25,7 @@ export default async function AdminSettingsPage() {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: 13, color: '#999' }}>Role</span>
-                <span style={{ fontSize: 11, fontWeight: 700, background: '#e6f7fe', color: '#64e3a1', padding: '3px 10px', borderRadius: 25 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, background: '#e6f7fe', color: '#e50914', padding: '3px 10px', borderRadius: 25 }}>
                   Administrator
                 </span>
               </div>

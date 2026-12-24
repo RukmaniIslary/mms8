@@ -40,13 +40,13 @@ export default function HeroSearch() {
           outline: none;
           font-size: 15px;
           color: #fff;
-          caret-color: #64e3a1;
+          caret-color: #e50914;
         }
         .hero-search-input::placeholder { color: rgba(255,255,255,0.55); }
         .hero-search-btn {
           flex-shrink: 0;
-          background: linear-gradient(135deg, #64e3a1, #3ecf82);
-          color: #0d2a1a;
+          background: linear-gradient(135deg, #e50914, #c0070f);
+          color: #1a1a1a;
           border: none;
           border-radius: 50px;
           padding: 11px 24px;
@@ -54,9 +54,9 @@ export default function HeroSearch() {
           font-weight: 800;
           cursor: pointer;
           white-space: nowrap;
-          box-shadow: 0 4px 14px rgba(100,227,161,.5);
+          box-shadow: 0 4px 14px rgba(229,9,20,.5);
         }
-        .hero-search-btn:hover { background: linear-gradient(135deg, #3ecf82, #2ab870); }
+        .hero-search-btn:hover { background: linear-gradient(135deg, #c0070f, #a00510); }
         @media (max-width: 480px) {
           .hero-search-inner {
             flex-direction: column;

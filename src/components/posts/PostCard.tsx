@@ -25,7 +25,7 @@ export default function PostCard({ post }: Props) {
     <Link href={`/post/${post.slug}`} className="post-card" style={{ textDecoration: 'none', display: 'block' }}>
 
       {/* Thumbnail */}
-      <div style={{ position: 'relative', background: '#e8f8f0', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', background: '#f8f8f8', overflow: 'hidden' }}>
         <img
           src={post.thumbnailUrl}
           alt={post.title}
@@ -39,8 +39,8 @@ export default function PostCard({ post }: Props) {
         {/* Category pill */}
         <span style={{
           position: 'absolute', bottom: 8, left: 8, zIndex: 2,
-          background: 'rgba(13,42,26,0.78)', backdropFilter: 'blur(4px)',
-          color: '#64e3a1', fontSize: 10, fontWeight: 700,
+          background: 'rgba(26,26,26,0.78)', backdropFilter: 'blur(4px)',
+          color: '#e50914', fontSize: 10, fontWeight: 700,
           padding: '3px 9px', borderRadius: 25,
           letterSpacing: 0.3, maxWidth: '65%',
           overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
@@ -51,8 +51,8 @@ export default function PostCard({ post }: Props) {
         {/* View count badge */}
         <span style={{
           position: 'absolute', bottom: 8, right: 8, zIndex: 2,
-          background: 'rgba(13,42,26,0.78)', backdropFilter: 'blur(4px)',
-          color: '#64e3a1', fontSize: 10, fontWeight: 700,
+          background: 'rgba(26,26,26,0.78)', backdropFilter: 'blur(4px)',
+          color: '#e50914', fontSize: 10, fontWeight: 700,
           padding: '3px 8px', borderRadius: 25,
           display: 'flex', alignItems: 'center', gap: 4,
         }}>
@@ -67,8 +67,8 @@ export default function PostCard({ post }: Props) {
         {post.isFeatured && (
           <span style={{
             position: 'absolute', top: 8, left: 8, zIndex: 2,
-            background: 'linear-gradient(135deg, #64e3a1, #3ecf82)',
-            color: '#0d2a1a', fontSize: 10, fontWeight: 800,
+            background: 'linear-gradient(135deg, #e50914, #c0070f)',
+            color: '#1a1a1a', fontSize: 10, fontWeight: 800,
             padding: '3px 9px', borderRadius: 25, letterSpacing: 0.5,
           }}>
             ⭐ Featured
@@ -83,12 +83,12 @@ export default function PostCard({ post }: Props) {
         }} className="card-overlay">
           <div style={{
             width: 40, height: 40, borderRadius: '50%',
-            background: 'rgba(100,227,161,0.92)',
+            background: 'rgba(229,9,20,0.92)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             opacity: 0, transition: 'opacity .2s, transform .2s',
             transform: 'scale(0.8)',
           }} className="card-play">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#0d2a1a" style={{ marginLeft: 2 }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#1a1a1a" style={{ marginLeft: 2 }}>
               <polygon points="5,3 19,12 5,21"/>
             </svg>
           </div>

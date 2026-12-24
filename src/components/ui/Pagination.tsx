@@ -37,15 +37,15 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     minWidth: 36, height: 36, padding: '0 10px',
     borderRadius: 8, fontSize: 13, fontWeight: 700,
-    border: '1.5px solid #d4edd9', background: '#fff', color: '#444',
+    border: '1.5px solid #e8e8e8', background: '#fff', color: '#444',
     textDecoration: 'none', cursor: 'pointer',
     transition: 'all .15s',
   };
 
   const activeBtn: React.CSSProperties = {
     ...btnBase,
-    background: '#64e3a1', color: '#0d2a1a', border: '1.5px solid #64e3a1',
-    boxShadow: '0 2px 10px rgba(100,227,161,.35)',
+    background: '#e50914', color: '#1a1a1a', border: '1.5px solid #e50914',
+    boxShadow: '0 2px 10px rgba(229,9,20,.35)',
   };
 
   const disabledBtn: React.CSSProperties = {

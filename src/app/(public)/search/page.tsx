@@ -75,7 +75,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 </div>
                 <p style={{ color: '#555', marginBottom: 6, fontWeight: 600 }}>No results found for "{query}"</p>
                 <p style={{ color: '#999', fontSize: 13, marginBottom: 24 }}>Try a different search term or browse categories.</p>
-                <Link href="/" style={{ background: '#64e3a1', color: '#fff', padding: '10px 24px', borderRadius: 25, fontWeight: 700, fontSize: 14 }}>
+                <Link href="/" style={{ background: '#e50914', color: '#fff', padding: '10px 24px', borderRadius: 25, fontWeight: 700, fontSize: 14 }}>
                   Browse Home
                 </Link>
               </div>

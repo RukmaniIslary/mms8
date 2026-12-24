@@ -54,7 +54,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <div style={{ background: '#f7f7f7', minHeight: '100vh' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 20px' }}>
         <nav style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#999', marginBottom: 24 }}>
-          <Link href="/" style={{ color: '#64e3a1' }}>Home</Link>
+          <Link href="/" style={{ color: '#e50914' }}>Home</Link>
           <span>›</span>
           <span style={{ color: '#333' }}>{category.name}</span>
         </nav>

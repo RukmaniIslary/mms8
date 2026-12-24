@@ -12,13 +12,13 @@ interface Category {
 // Gradient fallbacks per card index
 const gradients = [
   'linear-gradient(135deg,#e50935,#9b0a24)',
-  'linear-gradient(135deg,#64e3a1,#0070c0)',
+  'linear-gradient(135deg,#e50914,#0070c0)',
   'linear-gradient(135deg,#7c3aed,#4c1d95)',
   'linear-gradient(135deg,#f59e0b,#b45309)',
   'linear-gradient(135deg,#10b981,#065f46)',
-  'linear-gradient(135deg,#64e3a1,#9d174d)',
+  'linear-gradient(135deg,#e50914,#9d174d)',
   'linear-gradient(135deg,#06b6d4,#0e7490)',
-  'linear-gradient(135deg,#64e3a1,#5b21b6)',
+  'linear-gradient(135deg,#e50914,#5b21b6)',
 ];
 
 export default function CategoryCards({ categories }: { categories: Category[] }) {

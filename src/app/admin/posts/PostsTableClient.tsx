@@ -122,7 +122,7 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
           <h1 style={{ fontSize: 24, fontWeight: 800, color: '#111', marginBottom: 2 }}>All Posts</h1>
           <p style={{ fontSize: 13, color: '#999' }}>{total.toLocaleString()} posts total</p>
         </div>
-        <Link href="/admin/posts/new" style={{ background: '#64e3a1', color: '#fff', padding: '10px 22px', borderRadius: 10, fontWeight: 700, fontSize: 14, boxShadow: '0 2px 8px rgba(0,175,240,0.25)' }}>
+        <Link href="/admin/posts/new" style={{ background: '#e50914', color: '#fff', padding: '10px 22px', borderRadius: 10, fontWeight: 700, fontSize: 14, boxShadow: '0 2px 8px rgba(0,175,240,0.25)' }}>
           + New Post
         </Link>
       </div>
@@ -131,8 +131,8 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 20 }}>
         <form onSubmit={handleSearch} style={{ display: 'flex', gap: 8 }}>
           <input name="q" placeholder="Search posts..." style={{ ...inputStyle, width: 220 }}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
-          <button type="submit" style={{ ...inputStyle, background: '#64e3a1', color: '#fff', border: 'none', fontWeight: 700, cursor: 'pointer', padding: '9px 18px' }}>
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+          <button type="submit" style={{ ...inputStyle, background: '#e50914', color: '#fff', border: 'none', fontWeight: 700, cursor: 'pointer', padding: '9px 18px' }}>
             Search
           </button>
         </form>
@@ -188,7 +188,7 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
         {posts.length === 0 ? (
           <div style={{ padding: '48px 20px', textAlign: 'center' }}>
             <p style={{ color: '#999', marginBottom: 12 }}>No posts found.</p>
-            <Link href="/admin/posts/new" style={{ color: '#64e3a1', fontWeight: 700, fontSize: 14 }}>Create your first post</Link>
+            <Link href="/admin/posts/new" style={{ color: '#e50914', fontWeight: 700, fontSize: 14 }}>Create your first post</Link>
           </div>
         ) : (
           <div style={{ overflowX: 'auto' }}>
@@ -233,7 +233,7 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
                             {post.title}
                           </p>
                           {post.isFeatured && (
-                            <span style={{ fontSize: 10, fontWeight: 700, background: '#e6f7fe', color: '#64e3a1', padding: '1px 7px', borderRadius: 25 }}>Featured</span>
+                            <span style={{ fontSize: 10, fontWeight: 700, background: '#e6f7fe', color: '#e50914', padding: '1px 7px', borderRadius: 25 }}>Featured</span>
                           )}
                         </div>
                       </div>
@@ -254,7 +254,7 @@ export default function PostsTableClient({ initialPosts, total, page, pageSize, 
                           Edit
                         </Link>
                         <Link href={`/p/${post.shortId}`} target="_blank"
-                          style={{ padding: '5px 12px', borderRadius: 6, border: '1.5px solid #e0e0e0', fontSize: 12, fontWeight: 600, color: '#64e3a1', background: '#fff' }}>
+                          style={{ padding: '5px 12px', borderRadius: 6, border: '1.5px solid #e0e0e0', fontSize: 12, fontWeight: 600, color: '#e50914', background: '#fff' }}>
                           View
                         </Link>
                         <button onClick={() => handleDelete(post.id, post.title)} disabled={deleting === post.id}

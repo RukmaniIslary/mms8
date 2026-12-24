@@ -11,7 +11,7 @@ export default function Icon() {
           width: 32,
           height: 32,
           borderRadius: 8,
-          background: 'linear-gradient(135deg, #64e3a1 0%, #3ecf82 100%)',
+          background: 'linear-gradient(135deg, #e50914 0%, #c0070f 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -41,7 +41,7 @@ export default function Icon() {
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-            <div style={{ width: 3, height: 5, background: '#3ecf82', borderRadius: 1 }} />
+            <div style={{ width: 3, height: 5, background: '#c0070f', borderRadius: 1 }} />
           </div>
         </div>
       </div>

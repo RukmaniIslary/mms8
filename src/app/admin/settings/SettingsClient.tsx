@@ -81,45 +81,45 @@ export default function SettingsClient({ initial }: { initial: Settings }) {
       <Section title="Site Identity" icon="🏷️">
         <Field label="Site Title" hint="Shown in browser tab and search results">
           <input value={s.site_title} onChange={e => set('site_title', e.target.value)} style={inp}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
         </Field>
         <Field label="Tagline" hint="Short description shown in search results">
           <input value={s.site_tagline} onChange={e => set('site_tagline', e.target.value)} style={inp}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
         </Field>
         <Field label="Site Description" hint="Meta description for SEO (150–160 chars ideal)">
           <textarea value={s.site_description} onChange={e => set('site_description', e.target.value)}
             rows={3} style={{ ...inp, resize: 'vertical', lineHeight: 1.6 }}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
           <p style={{ fontSize: 11, color: s.site_description.length > 160 ? '#e50935' : '#aaa', marginTop: 5 }}>
             {s.site_description.length}/160 characters
           </p>
         </Field>
         <Field label="Site URL" hint="Your live domain — used in sitemap and og tags">
           <input value={s.site_url} onChange={e => set('site_url', e.target.value)} style={{ ...inp, fontFamily: 'monospace' }}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
         </Field>
       </Section>
 
       <Section title="Homepage Hero" icon="🎬">
         <Field label="Hero Title" hint="Big heading on the homepage">
           <input value={s.hero_title} onChange={e => set('hero_title', e.target.value)} style={inp}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
         </Field>
         <Field label="Hero Subtitle" hint="Subheading below the title">
           <input value={s.hero_subtitle} onChange={e => set('hero_subtitle', e.target.value)} style={inp}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
         </Field>
       </Section>
 
       <Section title="Contact & Legal" icon="📧">
         <Field label="Contact Email">
           <input value={s.contact_email} onChange={e => set('contact_email', e.target.value)} style={{ ...inp, fontFamily: 'monospace' }}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
         </Field>
         <Field label="DMCA Email">
           <input value={s.dmca_email} onChange={e => set('dmca_email', e.target.value)} style={{ ...inp, fontFamily: 'monospace' }}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
         </Field>
       </Section>
 
@@ -127,7 +127,7 @@ export default function SettingsClient({ initial }: { initial: Settings }) {
         <Field label="Posts Per Page" hint="How many posts per page (trending, latest, search)">
           <input type="number" min={6} max={100} value={s.posts_per_page} onChange={e => set('posts_per_page', e.target.value)}
             style={{ ...inp, width: 120 }}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+            onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
         </Field>
       </Section>
 
@@ -137,9 +137,9 @@ export default function SettingsClient({ initial }: { initial: Settings }) {
             {(['false', 'true'] as const).map(v => (
               <button key={v} onClick={() => set('maintenance_mode', v)} style={{
                 padding: '9px 22px', borderRadius: 9,
-                border: `1.5px solid ${s.maintenance_mode === v ? (v === 'true' ? '#e50935' : '#64e3a1') : '#e0e0e0'}`,
-                background: s.maintenance_mode === v ? (v === 'true' ? 'rgba(229,9,53,0.07)' : 'rgba(100,227,161,0.07)') : '#fff',
-                color: s.maintenance_mode === v ? (v === 'true' ? '#e50935' : '#64e3a1') : '#888',
+                border: `1.5px solid ${s.maintenance_mode === v ? (v === 'true' ? '#e50935' : '#e50914') : '#e0e0e0'}`,
+                background: s.maintenance_mode === v ? (v === 'true' ? 'rgba(229,9,53,0.07)' : 'rgba(229,9,20,0.07)') : '#fff',
+                color: s.maintenance_mode === v ? (v === 'true' ? '#e50935' : '#e50914') : '#888',
                 fontSize: 13, fontWeight: 700, cursor: 'pointer',
               }}>
                 {v === 'false' ? '✅ Site Live' : '🔧 Maintenance On'}
@@ -153,8 +153,8 @@ export default function SettingsClient({ initial }: { initial: Settings }) {
       <div style={{ position: 'sticky', bottom: 20, display: 'flex', alignItems: 'center', gap: 14, background: '#fff', border: '1.5px solid #e8e8e8', borderRadius: 12, padding: '14px 20px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
         <button onClick={handleSave} disabled={saving} style={{
           padding: '11px 32px', borderRadius: 9, border: 'none',
-          background: saving ? '#e0e0e0' : 'linear-gradient(135deg,#64e3a1,#3ecf82)',
-          color: saving ? '#aaa' : '#0d2a1a', fontSize: 14, fontWeight: 800,
+          background: saving ? '#e0e0e0' : 'linear-gradient(135deg,#e50914,#c0070f)',
+          color: saving ? '#aaa' : '#1a1a1a', fontSize: 14, fontWeight: 800,
           cursor: saving ? 'not-allowed' : 'pointer',
           display: 'flex', alignItems: 'center', gap: 8,
         }}>

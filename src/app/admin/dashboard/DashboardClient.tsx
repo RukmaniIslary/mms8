@@ -16,7 +16,7 @@ const CARDS = [
   { key: 'totalPublished', label: 'Published', accent: '#10b981' },
   { key: 'totalDrafts', label: 'Drafts', accent: '#f59e0b' },
   { key: 'totalCategories', label: 'Categories', accent: '#6366f1' },
-  { key: 'totalViews', label: 'Total Views', accent: '#64e3a1' },
+  { key: 'totalViews', label: 'Total Views', accent: '#e50914' },
   { key: 'totalClicks', label: 'Link Clicks', accent: '#e50935' },
   { key: 'pendingReports', label: 'Reports', accent: '#f59e0b' },
 ] as const;
@@ -52,7 +52,7 @@ export default function DashboardClient({ email, stats, recentPosts, mostViewed 
         <div style={{ background: '#fff', borderRadius: 12, border: '1.5px solid #e8e8e8', overflow: 'hidden' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', borderBottom: '1px solid #f5f5f5' }}>
             <h2 style={{ fontSize: 14, fontWeight: 700, color: '#111' }}>Recent Posts</h2>
-            <Link href="/admin/posts" style={{ fontSize: 12, color: '#64e3a1', fontWeight: 700 }}>View all</Link>
+            <Link href="/admin/posts" style={{ fontSize: 12, color: '#e50914', fontWeight: 700 }}>View all</Link>
           </div>
           {recentPosts.length === 0
             ? <p style={{ padding: 20, fontSize: 13, color: '#999', textAlign: 'center' }}>No posts yet</p>
@@ -81,14 +81,14 @@ export default function DashboardClient({ email, stats, recentPosts, mostViewed 
             ? <p style={{ padding: 20, fontSize: 13, color: '#999', textAlign: 'center' }}>No data yet</p>
             : mostViewed.map((post, i) => (
               <div key={post.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 20px', borderBottom: '1px solid #fafafa' }}>
-                <div style={{ width: 24, height: 24, borderRadius: 6, background: i === 0 ? '#64e3a1' : '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: i === 0 ? '#fff' : '#64748b', flexShrink: 0 }}>
+                <div style={{ width: 24, height: 24, borderRadius: 6, background: i === 0 ? '#e50914' : '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 800, color: i === 0 ? '#fff' : '#64748b', flexShrink: 0 }}>
                   {i + 1}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <Link href={`/p/${post.shortId}`} target="_blank" style={{ fontSize: 13, fontWeight: 600, color: '#111', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{post.title}</Link>
                   <span style={{ fontSize: 11, color: '#999' }}>{post.category.name}</span>
                 </div>
-                <span style={{ fontSize: 12, fontWeight: 700, color: '#64e3a1', flexShrink: 0 }}>{post.views.toLocaleString()} views</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: '#e50914', flexShrink: 0 }}>{post.views.toLocaleString()} views</span>
               </div>
             ))}
         </div>

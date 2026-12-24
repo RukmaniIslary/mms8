@@ -29,8 +29,8 @@ export default function AdminLoginPage() {
 
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 56, height: 56, background: 'linear-gradient(135deg,#64e3a1,#3ecf82)', borderRadius: 16, marginBottom: 16, boxShadow: '0 4px 16px rgba(100,227,161,.4)' }}>
-            <span style={{ color: '#0d2a1a', fontWeight: 900, fontSize: 16, letterSpacing: .5 }}>MMS</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 56, height: 56, background: 'linear-gradient(135deg,#e50914,#c0070f)', borderRadius: 16, marginBottom: 16, boxShadow: '0 4px 16px rgba(229,9,20,.4)' }}>
+            <span style={{ color: '#1a1a1a', fontWeight: 900, fontSize: 16, letterSpacing: .5 }}>MMS</span>
           </div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: '#111', marginBottom: 4 }}>Admin Access</h1>
           <p style={{ fontSize: 13, color: '#999' }}>MMS</p>
@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
                 <input type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required placeholder="••••••••"
                   className="admin-input" style={{ paddingRight: 56 }} />
                 <button type="button" onClick={() => setShowPw(!showPw)}
-                  style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 700, color: '#64e3a1' }}>
+                  style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 700, color: '#e50914' }}>
                   {showPw ? 'Hide' : 'Show'}
                 </button>
               </div>
@@ -61,7 +61,7 @@ export default function AdminLoginPage() {
               </div>
             )}
 
-            <button type="submit" disabled={loading} className="btn-primary" style={{ width: '100%', padding: 13, borderRadius: 10, fontSize: 15, opacity: loading ? 0.7 : 1, cursor: loading ? 'not-allowed' : 'pointer', color: '#0d2a1a' }}>
+            <button type="submit" disabled={loading} className="btn-primary" style={{ width: '100%', padding: 13, borderRadius: 10, fontSize: 15, opacity: loading ? 0.7 : 1, cursor: loading ? 'not-allowed' : 'pointer', color: '#1a1a1a' }}>
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>

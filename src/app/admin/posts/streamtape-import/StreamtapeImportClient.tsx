@@ -98,7 +98,7 @@ export default function StreamtapeImportClient({ categories }: { categories: Cat
               Import More
             </button>
             <button onClick={() => router.push('/admin/posts')}
-              style={{ flex: 1, padding: '12px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#64e3a1,#3ecf82)', fontSize: 14, fontWeight: 700, color: '#fff', cursor: 'pointer' }}>
+              style={{ flex: 1, padding: '12px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#e50914,#c0070f)', fontSize: 14, fontWeight: 700, color: '#fff', cursor: 'pointer' }}>
               View All Posts
             </button>
           </div>
@@ -154,17 +154,17 @@ export default function StreamtapeImportClient({ categories }: { categories: Cat
 
       {/* Import All */}
       {apiOk && (
-        <div style={{ background: 'linear-gradient(135deg,rgba(100,227,161,0.08),rgba(109,40,217,0.04))', border: '1.5px solid rgba(100,227,161,0.2)', borderRadius: 12, padding: '18px 20px', marginBottom: 20 }}>
+        <div style={{ background: 'linear-gradient(135deg,rgba(229,9,20,0.08),rgba(109,40,217,0.04))', border: '1.5px solid rgba(229,9,20,0.2)', borderRadius: 12, padding: '18px 20px', marginBottom: 20 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
             <div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: '#3ecf82', marginBottom: 3 }}>⚡ Import All Videos</div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: '#c0070f', marginBottom: 3 }}>⚡ Import All Videos</div>
               <div style={{ fontSize: 13, color: '#666' }}>
                 Import every video from your Streamtape root folder automatically.
                 {apiStatus?.filesTotal ? ` (${apiStatus.filesTotal} files)` : ''}
               </div>
             </div>
             <button onClick={() => runImport({ importAll: true }, true)} disabled={importAllLoading || !canSubmit}
-              style={{ padding: '11px 24px', borderRadius: 10, border: 'none', cursor: !canSubmit ? 'not-allowed' : 'pointer', background: !canSubmit ? '#e0e0e0' : 'linear-gradient(135deg,#64e3a1,#3ecf82)', color: !canSubmit ? '#aaa' : '#fff', fontSize: 14, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+              style={{ padding: '11px 24px', borderRadius: 10, border: 'none', cursor: !canSubmit ? 'not-allowed' : 'pointer', background: !canSubmit ? '#e0e0e0' : 'linear-gradient(135deg,#e50914,#c0070f)', color: !canSubmit ? '#aaa' : '#fff', fontSize: 14, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
               {importAllLoading ? (
                 <><span style={{ display: 'inline-block', width: 14, height: 14, border: '2px solid rgba(255,255,255,0.4)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />Importing…</>
               ) : 'Import All'}
@@ -190,7 +190,7 @@ export default function StreamtapeImportClient({ categories }: { categories: Cat
           <textarea value={urlText} onChange={e => setUrlText(e.target.value)}
             placeholder={`https://streamtape.com/v/abc123xyz\nhttps://streamtape.com/v/def456uvw`}
             rows={8} style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '1.5px solid #e0e0e0', fontSize: 13, color: '#111', fontFamily: 'monospace', lineHeight: 1.7, resize: 'vertical', outline: 'none', boxSizing: 'border-box', background: '#fafafa' }}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')}
+            onFocus={e => (e.target.style.borderColor = '#e50914')}
             onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
           {invalidUrls.length > 0 && (
             <div style={{ marginTop: 6, fontSize: 12, color: '#f59e0b', fontWeight: 600 }}>
@@ -204,7 +204,7 @@ export default function StreamtapeImportClient({ categories }: { categories: Cat
             <label style={{ fontSize: 12, fontWeight: 700, color: '#555', display: 'block', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.8 }}>Category *</label>
             <select value={categoryId} onChange={e => setCategoryId(e.target.value)}
               style={{ width: '100%', padding: '10px 12px', borderRadius: 9, border: '1.5px solid #e0e0e0', fontSize: 13, color: '#111', background: '#fff', cursor: 'pointer', outline: 'none' }}
-              onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')}>
+              onFocus={e => (e.target.style.borderColor = '#e50914')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')}>
               <option value="">Select category...</option>
               {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
@@ -213,7 +213,7 @@ export default function StreamtapeImportClient({ categories }: { categories: Cat
             <label style={{ fontSize: 12, fontWeight: 700, color: '#555', display: 'block', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.8 }}>Publish as</label>
             <div style={{ display: 'flex', gap: 8 }}>
               {(['PUBLISHED', 'DRAFT'] as const).map(s => (
-                <button key={s} onClick={() => setStatus(s)} style={{ flex: 1, padding: '10px 8px', borderRadius: 9, border: `1.5px solid ${status === s ? '#64e3a1' : '#e0e0e0'}`, background: status === s ? 'rgba(100,227,161,0.08)' : '#fff', color: status === s ? '#3ecf82' : '#888', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
+                <button key={s} onClick={() => setStatus(s)} style={{ flex: 1, padding: '10px 8px', borderRadius: 9, border: `1.5px solid ${status === s ? '#e50914' : '#e0e0e0'}`, background: status === s ? 'rgba(229,9,20,0.08)' : '#fff', color: status === s ? '#c0070f' : '#888', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>
                   {s === 'PUBLISHED' ? '🌐 Publish' : '📝 Draft'}
                 </button>
               ))}
@@ -222,7 +222,7 @@ export default function StreamtapeImportClient({ categories }: { categories: Cat
         </div>
 
         <button onClick={() => runImport({ urls: validUrls })} disabled={loading || validUrls.length === 0 || !canSubmit}
-          style={{ width: '100%', padding: '14px', borderRadius: 10, border: 'none', background: loading || validUrls.length === 0 || !canSubmit ? '#e0e0e0' : 'linear-gradient(135deg,#64e3a1,#3ecf82)', color: loading || validUrls.length === 0 || !canSubmit ? '#aaa' : '#fff', fontSize: 15, fontWeight: 800, cursor: loading || validUrls.length === 0 || !canSubmit ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+          style={{ width: '100%', padding: '14px', borderRadius: 10, border: 'none', background: loading || validUrls.length === 0 || !canSubmit ? '#e0e0e0' : 'linear-gradient(135deg,#e50914,#c0070f)', color: loading || validUrls.length === 0 || !canSubmit ? '#aaa' : '#fff', fontSize: 15, fontWeight: 800, cursor: loading || validUrls.length === 0 || !canSubmit ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
           {loading ? (
             <><span style={{ display: 'inline-block', width: 16, height: 16, border: '2.5px solid rgba(255,255,255,0.4)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />Importing {validUrls.length} video{validUrls.length !== 1 ? 's' : ''}…</>
           ) : `⚡ Import ${validUrls.length > 0 ? validUrls.length + ' ' : ''}Video${validUrls.length !== 1 ? 's' : ''}`}

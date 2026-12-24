@@ -15,7 +15,7 @@ const inputStyle: React.CSSProperties = {
 };
 const btnPrimary: React.CSSProperties = {
   padding: '10px 20px', borderRadius: 8, border: 'none',
-  background: '#64e3a1', color: '#fff', fontSize: 14, fontWeight: 700, cursor: 'pointer',
+  background: '#e50914', color: '#fff', fontSize: 14, fontWeight: 700, cursor: 'pointer',
 };
 const btnDanger: React.CSSProperties = {
   padding: '6px 14px', borderRadius: 7, border: 'none',
@@ -158,7 +158,7 @@ export default function ForumsClient({ initialGroups }: { initialGroups: Group[]
             {/* Add forum button */}
             <div style={{ padding: '10px 18px', borderTop: '1px solid #f0f0f0', background: '#fafafa' }}>
               <button onClick={() => openNewForum(group.id)}
-                style={{ background: 'none', border: 'none', color: '#64e3a1', fontSize: 13, fontWeight: 700, cursor: 'pointer', padding: 0 }}>
+                style={{ background: 'none', border: 'none', color: '#e50914', fontSize: 13, fontWeight: 700, cursor: 'pointer', padding: 0 }}>
                 + Add Forum
               </button>
             </div>

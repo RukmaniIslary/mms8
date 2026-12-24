@@ -107,7 +107,7 @@ export default function LuluImportClient({ categories }: { categories: Category[
               Import More
             </button>
             <button onClick={() => router.push('/admin/posts')}
-              style={{ flex: 1, padding: '12px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#64e3a1,#3ecf82)', fontSize: 14, fontWeight: 700, color: '#fff', cursor: 'pointer' }}>
+              style={{ flex: 1, padding: '12px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#e50914,#c0070f)', fontSize: 14, fontWeight: 700, color: '#fff', cursor: 'pointer' }}>
               View All Posts
             </button>
           </div>
@@ -169,10 +169,10 @@ export default function LuluImportClient({ categories }: { categories: Category[
 
       {/* ── Import All button ── */}
       {apiOk && (
-        <div style={{ background: 'linear-gradient(135deg,rgba(100,227,161,0.08),rgba(109,40,217,0.04))', border: '1.5px solid rgba(100,227,161,0.2)', borderRadius: 12, padding: '18px 20px', marginBottom: 20 }}>
+        <div style={{ background: 'linear-gradient(135deg,rgba(229,9,20,0.08),rgba(109,40,217,0.04))', border: '1.5px solid rgba(229,9,20,0.2)', borderRadius: 12, padding: '18px 20px', marginBottom: 20 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
             <div>
-              <div style={{ fontSize: 15, fontWeight: 800, color: '#3ecf82', marginBottom: 3 }}>⚡ Import All Videos</div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: '#c0070f', marginBottom: 3 }}>⚡ Import All Videos</div>
               <div style={{ fontSize: 13, color: '#666' }}>
                 Automatically imports every video from your LuluStream account.
                 {apiStatus?.filesTotal ? ` (${apiStatus.filesTotal?.toLocaleString()} files found)` : ''}
@@ -183,7 +183,7 @@ export default function LuluImportClient({ categories }: { categories: Category[
               disabled={importAllLoading || !canSubmit}
               style={{
                 padding: '11px 24px', borderRadius: 10, border: 'none', cursor: !canSubmit ? 'not-allowed' : 'pointer',
-                background: !canSubmit ? '#e0e0e0' : 'linear-gradient(135deg,#64e3a1,#3ecf82)',
+                background: !canSubmit ? '#e0e0e0' : 'linear-gradient(135deg,#e50914,#c0070f)',
                 color: !canSubmit ? '#aaa' : '#fff', fontSize: 14, fontWeight: 800,
                 display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0,
               }}
@@ -226,7 +226,7 @@ export default function LuluImportClient({ categories }: { categories: Category[
               fontFamily: 'monospace', lineHeight: 1.7, resize: 'vertical',
               outline: 'none', boxSizing: 'border-box', background: '#fafafa',
             }}
-            onFocus={e => (e.target.style.borderColor = '#64e3a1')}
+            onFocus={e => (e.target.style.borderColor = '#e50914')}
             onBlur={e => (e.target.style.borderColor = '#e0e0e0')}
           />
           {invalidUrls.length > 0 && (
@@ -242,7 +242,7 @@ export default function LuluImportClient({ categories }: { categories: Category[
             <label style={{ fontSize: 12, fontWeight: 700, color: '#555', display: 'block', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.8 }}>Category *</label>
             <select value={categoryId} onChange={e => setCategoryId(e.target.value)}
               style={{ width: '100%', padding: '10px 12px', borderRadius: 9, border: '1.5px solid #e0e0e0', fontSize: 13, color: '#111', background: '#fff', cursor: 'pointer', outline: 'none' }}
-              onFocus={e => (e.target.style.borderColor = '#64e3a1')}
+              onFocus={e => (e.target.style.borderColor = '#e50914')}
               onBlur={e => (e.target.style.borderColor = '#e0e0e0')}>
               <option value="">Select category...</option>
               {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -254,9 +254,9 @@ export default function LuluImportClient({ categories }: { categories: Category[
               {(['PUBLISHED', 'DRAFT'] as const).map(s => (
                 <button key={s} onClick={() => setStatus(s)} style={{
                   flex: 1, padding: '10px 8px', borderRadius: 9,
-                  border: `1.5px solid ${status === s ? '#64e3a1' : '#e0e0e0'}`,
-                  background: status === s ? 'rgba(100,227,161,0.08)' : '#fff',
-                  color: status === s ? '#3ecf82' : '#888',
+                  border: `1.5px solid ${status === s ? '#e50914' : '#e0e0e0'}`,
+                  background: status === s ? 'rgba(229,9,20,0.08)' : '#fff',
+                  color: status === s ? '#c0070f' : '#888',
                   fontSize: 13, fontWeight: 700, cursor: 'pointer',
                 }}>
                   {s === 'PUBLISHED' ? '🌐 Publish' : '📝 Draft'}
@@ -270,7 +270,7 @@ export default function LuluImportClient({ categories }: { categories: Category[
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20, padding: '12px 14px', background: '#f9f9f9', borderRadius: 10, border: '1.5px solid #e8e8e8' }}>
           <div
             onClick={() => setShowOnHome(!showOnHome)}
-            style={{ width: 44, height: 24, borderRadius: 12, background: showOnHome ? '#64e3a1' : '#e0e0e0', position: 'relative', transition: 'background .2s', cursor: 'pointer', flexShrink: 0 }}>
+            style={{ width: 44, height: 24, borderRadius: 12, background: showOnHome ? '#e50914' : '#e0e0e0', position: 'relative', transition: 'background .2s', cursor: 'pointer', flexShrink: 0 }}>
             <div style={{ position: 'absolute', top: 3, left: showOnHome ? 23 : 3, width: 18, height: 18, borderRadius: '50%', background: '#fff', transition: 'left .2s', boxShadow: '0 1px 3px rgba(0,0,0,0.2)' }} />
           </div>
           <div>
@@ -284,7 +284,7 @@ export default function LuluImportClient({ categories }: { categories: Category[
           disabled={loading || validUrls.length === 0 || !canSubmit}
           style={{
             width: '100%', padding: '14px', borderRadius: 10, border: 'none',
-            background: loading || validUrls.length === 0 || !canSubmit ? '#e0e0e0' : 'linear-gradient(135deg,#64e3a1,#3ecf82)',
+            background: loading || validUrls.length === 0 || !canSubmit ? '#e0e0e0' : 'linear-gradient(135deg,#e50914,#c0070f)',
             color: loading || validUrls.length === 0 || !canSubmit ? '#aaa' : '#fff',
             fontSize: 15, fontWeight: 800,
             cursor: loading || validUrls.length === 0 || !canSubmit ? 'not-allowed' : 'pointer',

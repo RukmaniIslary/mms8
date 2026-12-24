@@ -56,7 +56,7 @@ export default function CategoriesClient({ initialCategories }: { initialCategor
           <h1 style={{ fontSize: 24, fontWeight: 800, color: '#111', marginBottom: 2 }}>Categories</h1>
           <p style={{ fontSize: 13, color: '#999' }}>{categories.length} categories</p>
         </div>
-        <button onClick={openCreate} style={{ background: '#64e3a1', color: '#fff', padding: '10px 22px', borderRadius: 10, fontWeight: 700, fontSize: 14, border: 'none', cursor: 'pointer' }}>
+        <button onClick={openCreate} style={{ background: '#e50914', color: '#fff', padding: '10px 22px', borderRadius: 10, fontWeight: 700, fontSize: 14, border: 'none', cursor: 'pointer' }}>
           + New Category
         </button>
       </div>
@@ -85,7 +85,7 @@ export default function CategoriesClient({ initialCategories }: { initialCategor
                   }}
                   placeholder={f.placeholder}
                   style={{ ...inputStyle, ...(f.mono ? { fontFamily: 'monospace' } : {}) }}
-                  onFocus={e => (e.target.style.borderColor = '#64e3a1')}
+                  onFocus={e => (e.target.style.borderColor = '#e50914')}
                   onBlur={e => (e.target.style.borderColor = '#e0e0e0')}
                 />
               </div>
@@ -105,7 +105,7 @@ export default function CategoriesClient({ initialCategories }: { initialCategor
           {error && <p style={{ fontSize: 13, color: '#e50935', marginTop: 10 }}>{error}</p>}
           <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
             <button onClick={handleSave} disabled={loading}
-              style={{ padding: '10px 24px', borderRadius: 8, background: '#64e3a1', color: '#fff', fontSize: 14, fontWeight: 700, border: 'none', cursor: 'pointer', opacity: loading ? 0.7 : 1 }}>
+              style={{ padding: '10px 24px', borderRadius: 8, background: '#e50914', color: '#fff', fontSize: 14, fontWeight: 700, border: 'none', cursor: 'pointer', opacity: loading ? 0.7 : 1 }}>
               {loading ? 'Saving...' : 'Save'}
             </button>
             <button onClick={() => setShowForm(false)}
@@ -120,7 +120,7 @@ export default function CategoriesClient({ initialCategories }: { initialCategor
         {categories.length === 0 ? (
           <div style={{ padding: '48px 20px', textAlign: 'center' }}>
             <p style={{ color: '#999', marginBottom: 12 }}>No categories yet.</p>
-            <button onClick={openCreate} style={{ color: '#64e3a1', fontWeight: 700, fontSize: 14, background: 'none', border: 'none', cursor: 'pointer' }}>Create one</button>
+            <button onClick={openCreate} style={{ color: '#e50914', fontWeight: 700, fontSize: 14, background: 'none', border: 'none', cursor: 'pointer' }}>Create one</button>
           </div>
         ) : (
           <table className="admin-table">
@@ -134,11 +134,11 @@ export default function CategoriesClient({ initialCategories }: { initialCategor
                     <div style={{ width: 48, height: 32, borderRadius: 6, overflow: 'hidden', background: '#f0f0f0', border: '1px solid #e0e0e0' }}>
                       {cat.imageUrl
                         ? <img src={cat.imageUrl} alt={cat.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#64e3a1,#3ecf82)' }} />
+                        : <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg,#e50914,#c0070f)' }} />
                       }
                     </div>
                   </td>
-                  <td><span style={{ fontWeight: 700, color: '#64e3a1', fontSize: 13 }}>{cat.order}</span></td>
+                  <td><span style={{ fontWeight: 700, color: '#e50914', fontSize: 13 }}>{cat.order}</span></td>
                   <td style={{ fontWeight: 600, color: '#111' }}>{cat.name}</td>
                   <td style={{ fontFamily: 'monospace', fontSize: 12 }}>{cat.slug}</td>
                   <td style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cat.description || '—'}</td>
