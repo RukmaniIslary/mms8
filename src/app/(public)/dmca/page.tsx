@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'DMCA – MMSVault' };
+export const metadata: Metadata = { title: 'DMCA – MMS' };
 
 export default function DmcaPage() {
   return (
@@ -28,7 +28,7 @@ export default function DmcaPage() {
 
           <div style={{ border: '1.5px solid #111', borderRadius: 10, padding: '20px 24px' }}>
             <p style={{ fontSize: 14, color: '#444', lineHeight: 1.75, margin: 0 }}>
-              MMSVault respects intellectual property rights. We comply with the Digital Millennium Copyright Act (DMCA) and respond promptly to valid takedown notices.
+              MMS respects intellectual property rights. We comply with the Digital Millennium Copyright Act (DMCA) and respond promptly to valid takedown notices.
             </p>
           </div>
 
@@ -81,3 +81,4 @@ export default function DmcaPage() {
     </div>
   );
 }
+

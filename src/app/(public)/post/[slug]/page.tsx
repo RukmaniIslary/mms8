@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Post Not Found' };
 
   const url = `${BASE_URL}/post/${post.slug}`;
-  const description = post.description || `Watch ${post.title} on MMSVault – trending adult media directory.`;
+  const description = post.description || `Watch ${post.title} on MMS – trending adult media directory.`;
 
   return {
     title: post.title,
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: {
       type: 'video.other',
-      siteName: 'MMSVault',
+      siteName: 'MMS',
       url,
       title: post.title,
       description,
@@ -76,7 +76,7 @@ export default async function PostPage({ params }: Props) {
   }
 
   const postUrl = `${BASE_URL}/post/${post.slug}`;
-  const description = post.description || `Watch ${post.title} on MMSVault.`;
+  const description = post.description || `Watch ${post.title} on MMS.`;
 
   // JSON-LD structured data for Google rich results
   const jsonLd = {
@@ -90,7 +90,7 @@ export default async function PostPage({ params }: Props) {
     embedUrl: postUrl,
     publisher: {
       '@type': 'Organization',
-      name: 'MMSVault',
+      name: 'MMS',
       url: BASE_URL,
     },
   };

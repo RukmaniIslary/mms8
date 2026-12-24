@@ -5,9 +5,29 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
+        // Allow all well-behaved crawlers
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/'],
+        disallow: [
+          '/admin/',
+          '/api/',
+          '/p/',        // short-link redirects – no SEO value
+        ],
+      },
+      {
+        // Block AI training scrapers
+        userAgent: [
+          'GPTBot',
+          'ChatGPT-User',
+          'CCBot',
+          'anthropic-ai',
+          'ClaudeBot',
+          'Google-Extended',
+          'Amazonbot',
+          'Bytespider',
+          'PetalBot',
+        ],
+        disallow: '/',
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

@@ -7,11 +7,11 @@ import Pagination from '@/components/ui/Pagination';
 const PAGE_SIZE = 24;
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://mmsvault.site';
 export const metadata: Metadata = {
-  title: 'Latest Posts – MMSVault',
-  description: 'Browse the latest viral MMS videos and adult media on MMSVault.',
+  title: 'Latest Posts – MMS',
+  description: 'Browse the latest viral MMS videos and adult media on MMS.',
   alternates: { canonical: `${BASE_URL}/latest` },
-  openGraph: { type: 'website', siteName: 'MMSVault', url: `${BASE_URL}/latest`, title: 'Latest Posts – MMSVault', description: 'Browse the latest viral MMS videos on MMSVault.' },
-  twitter: { card: 'summary_large_image', title: 'Latest Posts – MMSVault', description: 'Browse the latest viral MMS videos on MMSVault.' },
+  openGraph: { type: 'website', siteName: 'MMS', url: `${BASE_URL}/latest`, title: 'Latest Posts – MMS', description: 'Browse the latest viral MMS videos on MMS.' },
+  twitter: { card: 'summary_large_image', title: 'Latest Posts – MMS', description: 'Browse the latest viral MMS videos on MMS.' },
 };
 
 interface Props { searchParams: Promise<{ page?: string; featured?: string }>; }
@@ -43,3 +43,4 @@ export default async function LatestPage({ searchParams }: Props) {
     </div>
   );
 }
+

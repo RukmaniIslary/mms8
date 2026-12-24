@@ -7,11 +7,11 @@ import Pagination from '@/components/ui/Pagination';
 const PAGE_SIZE = 24;
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://mmsvault.site';
 export const metadata: Metadata = {
-  title: 'Trending Videos – MMSVault',
-  description: 'Watch the most trending viral MMS videos on MMSVault.',
+  title: 'Trending Videos – MMS',
+  description: 'Watch the most trending viral MMS videos on MMS.',
   alternates: { canonical: `${BASE_URL}/trending` },
-  openGraph: { type: 'website', siteName: 'MMSVault', url: `${BASE_URL}/trending`, title: 'Trending Videos – MMSVault', description: 'Watch the most trending viral MMS videos on MMSVault.' },
-  twitter: { card: 'summary_large_image', title: 'Trending Videos – MMSVault', description: 'Watch the most trending viral MMS videos on MMSVault.' },
+  openGraph: { type: 'website', siteName: 'MMS', url: `${BASE_URL}/trending`, title: 'Trending Videos – MMS', description: 'Watch the most trending viral MMS videos on MMS.' },
+  twitter: { card: 'summary_large_image', title: 'Trending Videos – MMS', description: 'Watch the most trending viral MMS videos on MMS.' },
 };
 
 interface Props { searchParams: Promise<{ page?: string }>; }
@@ -41,3 +41,4 @@ export default async function TrendingPage({ searchParams }: Props) {
     </div>
   );
 }
+

@@ -81,14 +81,14 @@ export default function PostForm({ categories, post }: { categories: Category[];
             <div style={{ marginBottom: 18 }}>
               <label style={labelStyle}>Post Title <span style={{ color: '#e50935' }}>*</span></label>
               <input type="text" value={title} onChange={e => setTitle(e.target.value)} placeholder="Enter post title..."
-                style={inputStyle} onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+                style={inputStyle} onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
             </div>
             <div>
               <label style={labelStyle}>URL Slug <span style={{ color: '#e50935' }}>*</span></label>
               <div style={{ display: 'flex', gap: 8 }}>
                 <input type="text" value={slug} onChange={e => { setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '')); setSlugManual(true); }}
                   placeholder="post-url-slug" style={{ ...inputStyle, flex: 1, fontFamily: 'monospace', fontSize: 13 }}
-                  onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+                  onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
                 <button type="button" onClick={() => { setSlug(generateSlug(title)); setSlugManual(false); }}
                   style={{ padding: '11px 16px', borderRadius: 8, border: '1.5px solid #e0e0e0', background: '#f7f7f7', fontSize: 13, fontWeight: 600, color: '#555', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                   Auto
@@ -103,7 +103,7 @@ export default function PostForm({ categories, post }: { categories: Category[];
             <textarea value={description} onChange={e => setDescription(e.target.value)} rows={4} maxLength={2000}
               placeholder="Optional description of the post..."
               style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.6 }}
-              onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+              onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
             <p style={{ fontSize: 11, color: '#ccc', textAlign: 'right', marginTop: 4 }}>{description.length} / 2000</p>
           </div>
 
@@ -113,7 +113,7 @@ export default function PostForm({ categories, post }: { categories: Category[];
             <input type="url" value={thumbnailUrl} onChange={e => setThumbnailUrl(e.target.value)}
               placeholder="https://example.com/image.jpg"
               style={{ ...inputStyle, fontFamily: 'monospace', fontSize: 13 }}
-              onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+              onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
             <p style={{ fontSize: 12, color: '#aaa', marginTop: 6 }}>Paste a direct link to any JPG, PNG, WebP or GIF image.</p>
 
             {/* Live preview */}
@@ -146,7 +146,7 @@ export default function PostForm({ categories, post }: { categories: Category[];
             <input type="url" value={externalUrl} onChange={e => setExternalUrl(e.target.value)}
               placeholder="https://example.com/content"
               style={{ ...inputStyle, fontFamily: 'monospace', fontSize: 13 }}
-              onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+              onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
             <p style={{ fontSize: 12, color: '#aaa', marginTop: 6 }}>Must be HTTPS. Visitors will be sent to this URL when they click Watch Now.</p>
           </div>
 
@@ -155,7 +155,7 @@ export default function PostForm({ categories, post }: { categories: Category[];
             <label style={labelStyle}>Tags</label>
             <input type="text" value={tagsInput} onChange={e => setTagsInput(e.target.value)}
               placeholder="viral, trending, mms (comma separated)"
-              style={inputStyle} onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+              style={inputStyle} onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
           </div>
         </div>
 
@@ -167,12 +167,12 @@ export default function PostForm({ categories, post }: { categories: Category[];
             <label style={labelStyle}>Category <span style={{ color: '#e50935' }}>*</span></label>
             {categories.length === 0 ? (
               <div style={{ padding: '10px 14px', background: '#f7f7f7', borderRadius: 8, fontSize: 13, color: '#999' }}>
-                No categories yet. <a href="/admin/categories" style={{ color: '#00aff0', fontWeight: 600 }}>Create one</a>
+                No categories yet. <a href="/admin/categories" style={{ color: '#64e3a1', fontWeight: 600 }}>Create one</a>
               </div>
             ) : (
               <select value={categoryId} onChange={e => setCategoryId(e.target.value)}
                 style={{ ...inputStyle, cursor: 'pointer' }}
-                onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')}>
+                onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')}>
                 <option value="">Select category...</option>
                 {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
@@ -185,7 +185,7 @@ export default function PostForm({ categories, post }: { categories: Category[];
             <label style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer', marginBottom: 14 }}>
               <div
                 onClick={() => setIsFeatured(!isFeatured)}
-                style={{ width: 44, height: 24, borderRadius: 12, background: isFeatured ? '#00aff0' : '#e0e0e0', position: 'relative', transition: 'background .2s', cursor: 'pointer', flexShrink: 0 }}>
+                style={{ width: 44, height: 24, borderRadius: 12, background: isFeatured ? '#64e3a1' : '#e0e0e0', position: 'relative', transition: 'background .2s', cursor: 'pointer', flexShrink: 0 }}>
                 <div style={{ position: 'absolute', top: 3, left: isFeatured ? 23 : 3, width: 18, height: 18, borderRadius: '50%', background: '#fff', transition: 'left .2s', boxShadow: '0 1px 3px rgba(0,0,0,0.2)' }} />
               </div>
               <span style={{ fontSize: 14, color: '#333', fontWeight: 500 }}>Featured Post</span>
@@ -193,7 +193,7 @@ export default function PostForm({ categories, post }: { categories: Category[];
             <label style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}>
               <div
                 onClick={() => setShowOnHome(!showOnHome)}
-                style={{ width: 44, height: 24, borderRadius: 12, background: showOnHome ? '#00aff0' : '#e0e0e0', position: 'relative', transition: 'background .2s', cursor: 'pointer', flexShrink: 0 }}>
+                style={{ width: 44, height: 24, borderRadius: 12, background: showOnHome ? '#64e3a1' : '#e0e0e0', position: 'relative', transition: 'background .2s', cursor: 'pointer', flexShrink: 0 }}>
                 <div style={{ position: 'absolute', top: 3, left: showOnHome ? 23 : 3, width: 18, height: 18, borderRadius: '50%', background: '#fff', transition: 'left .2s', boxShadow: '0 1px 3px rgba(0,0,0,0.2)' }} />
               </div>
               <div>
@@ -218,7 +218,7 @@ export default function PostForm({ categories, post }: { categories: Category[];
           {/* Actions */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <button onClick={() => handleSubmit('PUBLISHED')} disabled={loading}
-              style={{ width: '100%', padding: '13px', borderRadius: 10, background: '#00aff0', color: '#fff', fontSize: 15, fontWeight: 700, border: 'none', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, boxShadow: '0 2px 10px rgba(0,175,240,0.3)' }}>
+              style={{ width: '100%', padding: '13px', borderRadius: 10, background: '#64e3a1', color: '#fff', fontSize: 15, fontWeight: 700, border: 'none', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, boxShadow: '0 2px 10px rgba(0,175,240,0.3)' }}>
               {loading ? 'Saving...' : 'Publish Now'}
             </button>
             <button onClick={() => handleSubmit('DRAFT')} disabled={loading}

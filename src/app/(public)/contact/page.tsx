@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'Contact – MMSVault' };
+export const metadata: Metadata = { title: 'Contact – MMS' };
 
 export default function ContactPage() {
   return (
@@ -67,3 +67,4 @@ export default function ContactPage() {
     </div>
   );
 }
+

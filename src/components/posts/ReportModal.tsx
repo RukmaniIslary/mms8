@@ -26,14 +26,8 @@ export default function ReportModal({ postId, onClose }: Props) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!reason) {
-      setError('Please select a reason');
-      return;
-    }
-
-    setLoading(true);
-    setError('');
-
+    if (!reason) { setError('Please select a reason'); return; }
+    setLoading(true); setError('');
     try {
       const res = await fetch('/api/report', {
         method: 'POST',
@@ -41,11 +35,8 @@ export default function ReportModal({ postId, onClose }: Props) {
         body: JSON.stringify({ postId, reason, description }),
       });
       const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || 'Failed to submit report');
-      } else {
-        setSubmitted(true);
-      }
+      if (!res.ok) setError(data.error || 'Failed to submit report');
+      else setSubmitted(true);
     } catch {
       setError('Network error. Please try again.');
     } finally {
@@ -54,97 +45,67 @@ export default function ReportModal({ postId, onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
-      <div
-        className="max-w-md w-full rounded-2xl border p-6"
-        style={{ background: '#17171D', borderColor: '#2A2A35' }}
-      >
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-2">
-            <Flag size={18} style={{ color: '#E50935' }} />
-            <h2 className="text-lg font-bold text-white">Report Content</h2>
+    <div style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)' }}>
+      <div style={{ maxWidth: 460, width: '100%', borderRadius: 20, border: '1.5px solid #d4edd9', padding: 28, background: '#fff', boxShadow: '0 20px 60px rgba(100,227,161,.15)' }}>
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Flag size={18} style={{ color: '#3ecf82' }} />
+            <h2 style={{ fontSize: 17, fontWeight: 800, color: '#111' }}>Report Content</h2>
           </div>
-          <button onClick={onClose} className="text-gray-500 hover:text-white transition-colors">
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#aaa', display: 'flex' }}>
             <X size={20} />
           </button>
         </div>
 
         {submitted ? (
-          <div className="text-center py-6">
-            <div
-              className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-              style={{ background: 'rgba(229,9,53,0.1)' }}
-            >
-              <AlertTriangle size={24} style={{ color: '#E50935' }} />
+          <div style={{ textAlign: 'center', padding: '24px 0' }}>
+            <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#edfaf4', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+              <AlertTriangle size={24} style={{ color: '#3ecf82' }} />
             </div>
-            <h3 className="text-white font-semibold mb-2">Report Submitted</h3>
-            <p className="text-gray-400 text-sm">Our team will review this content promptly.</p>
-            <button
-              onClick={onClose}
-              className="mt-5 px-6 py-2.5 rounded-xl font-medium text-white text-sm"
-              style={{ background: '#E50935' }}
-            >
+            <h3 style={{ fontWeight: 700, color: '#111', marginBottom: 8 }}>Report Submitted</h3>
+            <p style={{ color: '#888', fontSize: 14 }}>Our team will review this content promptly.</p>
+            <button onClick={onClose} style={{ marginTop: 20, padding: '10px 24px', borderRadius: 12, fontWeight: 700, color: '#0d2a1a', fontSize: 14, background: '#64e3a1', border: 'none', cursor: 'pointer' }}>
               Close
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div>
-              <label className="text-sm text-gray-400 mb-2 block">Reason *</label>
-              <div className="grid grid-cols-1 gap-2">
+              <label style={{ fontSize: 13, color: '#888', display: 'block', marginBottom: 10 }}>Reason *</label>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {REASONS.map((r) => (
-                  <label
-                    key={r.value}
-                    className="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors"
-                    style={{
-                      background: reason === r.value ? 'rgba(229,9,53,0.1)' : '#0B0B0F',
-                      border: reason === r.value ? '1px solid #E50935' : '1px solid #2A2A35',
-                    }}
-                  >
-                    <input
-                      type="radio"
-                      name="reason"
-                      value={r.value}
-                      checked={reason === r.value}
-                      onChange={(e) => setReason(e.target.value)}
-                      className="accent-red-600"
-                    />
-                    <span className="text-sm text-gray-300">{r.label}</span>
+                  <label key={r.value} style={{
+                    display: 'flex', alignItems: 'center', gap: 12,
+                    padding: '11px 14px', borderRadius: 10, cursor: 'pointer',
+                    background: reason === r.value ? '#edfaf4' : '#f9fdfb',
+                    border: reason === r.value ? '1.5px solid #64e3a1' : '1.5px solid #d4edd9',
+                    transition: 'all .15s',
+                  }}>
+                    <input type="radio" name="reason" value={r.value} checked={reason === r.value} onChange={e => setReason(e.target.value)} style={{ accentColor: '#3ecf82' }} />
+                    <span style={{ fontSize: 14, color: '#333' }}>{r.label}</span>
                   </label>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="text-sm text-gray-400 mb-2 block">Additional details (optional)</label>
-              <textarea
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                rows={3}
-                maxLength={1000}
+              <label style={{ fontSize: 13, color: '#888', display: 'block', marginBottom: 8 }}>Additional details (optional)</label>
+              <textarea value={description} onChange={e => setDescription(e.target.value)} rows={3} maxLength={1000}
                 placeholder="Provide more context..."
-                className="w-full px-3 py-2 rounded-lg text-sm text-white placeholder-gray-600 outline-none resize-none"
-                style={{ background: '#0B0B0F', border: '1px solid #2A2A35' }}
+                style={{ width: '100%', padding: '10px 13px', borderRadius: 10, fontSize: 14, color: '#111', background: '#f9fdfb', border: '1.5px solid #d4edd9', outline: 'none', resize: 'vertical', boxSizing: 'border-box' }}
+                onFocus={e => { e.target.style.borderColor = '#64e3a1'; }}
+                onBlur={e => { e.target.style.borderColor = '#d4edd9'; }}
               />
             </div>
 
-            {error && <p className="text-sm text-red-500">{error}</p>}
+            {error && <p style={{ fontSize: 13, color: '#e50935', fontWeight: 600 }}>{error}</p>}
 
-            <div className="flex gap-3">
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex-1 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-white transition-colors"
-                style={{ background: '#0B0B0F', border: '1px solid #2A2A35' }}
-              >
+            <div style={{ display: 'flex', gap: 10 }}>
+              <button type="button" onClick={onClose} style={{ flex: 1, padding: '11px', borderRadius: 10, fontSize: 14, fontWeight: 600, color: '#888', background: '#fff', border: '1.5px solid #d4edd9', cursor: 'pointer' }}>
                 Cancel
               </button>
-              <button
-                type="submit"
-                disabled={loading}
-                className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90 disabled:opacity-50"
-                style={{ background: '#E50935' }}
-              >
+              <button type="submit" disabled={loading} style={{ flex: 1, padding: '11px', borderRadius: 10, fontSize: 14, fontWeight: 800, color: '#0d2a1a', background: loading ? '#d4edd9' : '#64e3a1', border: 'none', cursor: loading ? 'not-allowed' : 'pointer' }}>
                 {loading ? 'Submitting...' : 'Submit Report'}
               </button>
             </div>

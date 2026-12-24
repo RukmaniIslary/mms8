@@ -15,22 +15,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = await prisma.category.findUnique({ where: { slug } });
   if (!cat) return { title: 'Category Not Found' };
   const url = `${process.env.NEXT_PUBLIC_APP_URL || 'https://mmsvault.site'}/category/${slug}`;
-  const description = cat.description || `Browse ${cat.name} videos on MMSVault – trending adult media directory.`;
+  const description = cat.description || `Browse ${cat.name} videos on MMS – trending adult media directory.`;
   return {
-    title: `${cat.name} Videos – MMSVault`,
+    title: `${cat.name} Videos – MMS`,
     description,
     alternates: { canonical: url },
     openGraph: {
       type: 'website',
-      siteName: 'MMSVault',
+      siteName: 'MMS',
       url,
-      title: `${cat.name} Videos – MMSVault`,
+      title: `${cat.name} Videos – MMS`,
       description,
       ...(cat.imageUrl ? { images: [{ url: cat.imageUrl, alt: cat.name }] } : {}),
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${cat.name} Videos – MMSVault`,
+      title: `${cat.name} Videos – MMS`,
       description,
     },
   };
@@ -54,7 +54,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <div style={{ background: '#f7f7f7', minHeight: '100vh' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 20px' }}>
         <nav style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#999', marginBottom: 24 }}>
-          <Link href="/" style={{ color: '#00aff0' }}>Home</Link>
+          <Link href="/" style={{ color: '#64e3a1' }}>Home</Link>
           <span>›</span>
           <span style={{ color: '#333' }}>{category.name}</span>
         </nav>

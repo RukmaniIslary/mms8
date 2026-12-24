@@ -72,7 +72,7 @@ export default function ReportsClient({ initialReports, total, page, pageSize }:
                       <td>
                         <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                           <Link href={`/p/${report.post.shortId}`} target="_blank"
-                            style={{ padding: '5px 10px', borderRadius: 6, border: '1.5px solid #e0e0e0', fontSize: 12, fontWeight: 600, color: '#00aff0' }}>
+                            style={{ padding: '5px 10px', borderRadius: 6, border: '1.5px solid #e0e0e0', fontSize: 12, fontWeight: 600, color: '#64e3a1' }}>
                             View
                           </Link>
                           <select value={report.status} onChange={e => updateStatus(report.id, e.target.value)}

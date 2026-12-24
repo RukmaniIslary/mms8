@@ -11,7 +11,7 @@ export default function AppleIcon() {
           width: 180,
           height: 180,
           borderRadius: 40,
-          background: 'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)',
+          background: 'linear-gradient(135deg, #64e3a1 0%, #3ecf82 100%)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -43,7 +43,7 @@ export default function AppleIcon() {
           <div style={{
             width: 16,
             height: 26,
-            background: '#6D28D9',
+            background: '#3ecf82',
             borderRadius: 6,
           }} />
         </div>
@@ -56,8 +56,7 @@ export default function AppleIcon() {
           fontWeight: 900,
           letterSpacing: -1,
         }}>
-          <span style={{ color: '#EC4899' }}>MMS</span>
-          <span style={{ color: 'white' }}>Vault</span>
+          <span style={{ color: '#64e3a1' }}>MMS</span>
         </div>
       </div>
     ),

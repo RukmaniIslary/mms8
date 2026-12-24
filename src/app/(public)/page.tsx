@@ -40,7 +40,7 @@ function SectionHead({ title, href }: { title: string; href?: string }) {
   return (
     <div className="section-header">
       <h2 className="section-title">{title}</h2>
-      {href && <Link href={href} style={{ fontSize: 13, fontWeight: 700, color: '#00aff0', border: '1.5px solid #00aff0', padding: '6px 18px', borderRadius: 25 }}>View All</Link>}
+      {href && <Link href={href} style={{ fontSize: 13, fontWeight: 700, color: '#1a9f5a', border: '1.5px solid #64e3a1', padding: '6px 18px', borderRadius: 25 }}>View All</Link>}
     </div>
   );
 }
@@ -52,28 +52,27 @@ export default async function HomePage() {
     <div style={{ background: '#f7f7f7', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <div style={{ background: '#0a0a14', padding: 'clamp(40px, 8vw, 80px) 20px', overflow: 'hidden', position: 'relative', minHeight: 380 }}>
+      <div style={{ background: 'linear-gradient(135deg, #0d2a1a 0%, #0f3d24 50%, #0d2a1a 100%)', padding: 'clamp(40px, 8vw, 80px) 20px', overflow: 'hidden', position: 'relative', minHeight: 380 }}>
 
         {/* Animated stripes background */}
         <HeroStripes posts={heroPosts} />
 
-        {/* Light dark overlay so text stays readable */}
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,10,30,0.45)', zIndex: 1 }} />
+        {/* Overlay */}
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(13,42,26,0.55)', zIndex: 1 }} />
 
         <div style={{ maxWidth: 1200, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 2 }}>
-          <span style={{ display: 'inline-block', background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.4)', color: '#a78bfa', fontSize: 12, fontWeight: 700, padding: '5px 18px', borderRadius: 25, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 20 }}>
+          <span style={{ display: 'inline-block', background: 'rgba(100,227,161,0.15)', border: '1px solid rgba(100,227,161,0.4)', color: '#64e3a1', fontSize: 12, fontWeight: 700, padding: '5px 18px', borderRadius: 25, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 20 }}>
             18+ Adult Media Directory
           </span>
           <h1 style={{ fontSize: 'clamp(32px,5vw,58px)', fontWeight: 900, color: '#fff', marginBottom: 16, lineHeight: 1.1 }}>
-            <span style={{ background: 'linear-gradient(90deg, #EC4899, #8B5CF6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>MMS</span>
-            <span style={{ color: '#fff' }}>Vault</span>
+            <span style={{ color: '#64e3a1' }}>MMS</span>
           </h1>
-          <p style={{ fontSize: 16, color: '#94a3b8', maxWidth: 480, margin: '0 auto 32px', lineHeight: 1.7 }}>
+          <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.75)', maxWidth: 480, margin: '0 auto 32px', lineHeight: 1.7 }}>
             Discover the hottest trending viral content. Updated daily.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 36 }}>
             <Link href="/trending" className="btn-primary">View Trending</Link>
-            <Link href="/latest" className="btn-outline" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>Latest Posts</Link>
+            <Link href="/latest" className="btn-outline" style={{ color: '#fff', borderColor: 'rgba(100,227,161,0.4)' }}>Latest Posts</Link>
           </div>
 
           {/* Hero search bar */}
@@ -122,7 +121,7 @@ export default async function HomePage() {
         {latest.length === 0 && (
           <div style={{ textAlign: 'center', padding: '80px 20px' }}>
             <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#e6f7fe', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00aff0" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64e3a1" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>
             <h2 style={{ fontSize: 22, fontWeight: 800, color: '#111', marginBottom: 8 }}>No Content Yet</h2>
             <p style={{ color: '#999', marginBottom: 24 }}>Check back soon or add content via the admin panel.</p>
@@ -133,4 +132,5 @@ export default async function HomePage() {
     </div>
   );
 }
+
 

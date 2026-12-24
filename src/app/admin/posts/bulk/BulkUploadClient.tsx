@@ -103,7 +103,7 @@ export default function BulkUploadClient({ categories }: { categories: Category[
               Upload More
             </button>
             <button onClick={() => router.push('/admin/posts')}
-              style={{ flex: 1, padding: '11px', borderRadius: 9, border: 'none', background: '#00aff0', fontSize: 14, fontWeight: 700, color: '#fff', cursor: 'pointer' }}>
+              style={{ flex: 1, padding: '11px', borderRadius: 9, border: 'none', background: '#64e3a1', fontSize: 14, fontWeight: 700, color: '#fff', cursor: 'pointer' }}>
               View All Posts
             </button>
           </div>
@@ -120,7 +120,7 @@ export default function BulkUploadClient({ categories }: { categories: Category[
         {(['PUBLISHED', 'DRAFT'] as const).map(s => (
           <button key={s} onClick={() => setStatus(s)} style={{
             padding: '6px 18px', borderRadius: 20, border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 700,
-            background: status === s ? (s === 'PUBLISHED' ? '#00aff0' : '#f0f0f0') : '#f7f7f7',
+            background: status === s ? (s === 'PUBLISHED' ? '#64e3a1' : '#f0f0f0') : '#f7f7f7',
             color: status === s ? (s === 'PUBLISHED' ? '#fff' : '#333') : '#999',
           }}>
             {s === 'PUBLISHED' ? '🌐 Publish Now' : '📝 Save as Draft'}
@@ -134,7 +134,7 @@ export default function BulkUploadClient({ categories }: { categories: Category[
           <div key={i} style={{ background: '#fff', border: '1.5px solid #e8e8e8', borderRadius: 12, padding: 16 }}>
             {/* Row header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-              <span style={{ fontSize: 13, fontWeight: 800, color: '#00aff0' }}>Post {i + 1}</span>
+              <span style={{ fontSize: 13, fontWeight: 800, color: '#64e3a1' }}>Post {i + 1}</span>
               <button onClick={() => removeRow(i)} disabled={rows.length === 1}
                 style={{ background: 'none', border: 'none', cursor: rows.length === 1 ? 'not-allowed' : 'pointer', color: '#e50935', fontSize: 18, opacity: rows.length === 1 ? 0.3 : 1, lineHeight: 1 }}>
                 ×
@@ -148,7 +148,7 @@ export default function BulkUploadClient({ categories }: { categories: Category[
                 <label style={{ fontSize: 11, fontWeight: 700, color: '#666', display: 'block', marginBottom: 4 }}>Title *</label>
                 <input value={row.title} onChange={e => updateRow(i, 'title', e.target.value)}
                   placeholder="Post title" style={inp}
-                  onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+                  onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
               </div>
 
               {/* External URL */}
@@ -156,13 +156,13 @@ export default function BulkUploadClient({ categories }: { categories: Category[
                 <label style={{ fontSize: 11, fontWeight: 700, color: '#666', display: 'block', marginBottom: 4 }}>
                   External URL *
                   <button type="button" onClick={() => pasteAll('externalUrl', row.externalUrl)}
-                    style={{ marginLeft: 8, fontSize: 10, color: '#00aff0', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                    style={{ marginLeft: 8, fontSize: 10, color: '#64e3a1', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
                     Apply to all
                   </button>
                 </label>
                 <input value={row.externalUrl} onChange={e => updateRow(i, 'externalUrl', e.target.value)}
                   placeholder="https://example.com/video" style={{ ...inp, fontFamily: 'monospace', fontSize: 12 }}
-                  onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+                  onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
               </div>
 
               {/* Thumbnail URL */}
@@ -170,7 +170,7 @@ export default function BulkUploadClient({ categories }: { categories: Category[
                 <label style={{ fontSize: 11, fontWeight: 700, color: '#666', display: 'block', marginBottom: 4 }}>Thumbnail URL *</label>
                 <input value={row.thumbnailUrl} onChange={e => updateRow(i, 'thumbnailUrl', e.target.value)}
                   placeholder="https://example.com/thumb.jpg" style={{ ...inp, fontFamily: 'monospace', fontSize: 12 }}
-                  onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+                  onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
               </div>
 
               {/* Category */}
@@ -178,13 +178,13 @@ export default function BulkUploadClient({ categories }: { categories: Category[
                 <label style={{ fontSize: 11, fontWeight: 700, color: '#666', display: 'block', marginBottom: 4 }}>
                   Category *
                   <button type="button" onClick={() => pasteAll('categoryId', row.categoryId)}
-                    style={{ marginLeft: 8, fontSize: 10, color: '#00aff0', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+                    style={{ marginLeft: 8, fontSize: 10, color: '#64e3a1', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
                     Apply to all
                   </button>
                 </label>
                 <select value={row.categoryId} onChange={e => updateRow(i, 'categoryId', e.target.value)}
                   style={{ ...inp, cursor: 'pointer' }}
-                  onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')}>
+                  onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')}>
                   <option value="">Select category...</option>
                   {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
@@ -195,7 +195,7 @@ export default function BulkUploadClient({ categories }: { categories: Category[
                 <label style={{ fontSize: 11, fontWeight: 700, color: '#666', display: 'block', marginBottom: 4 }}>Description (optional)</label>
                 <input value={row.description} onChange={e => updateRow(i, 'description', e.target.value)}
                   placeholder="Optional description" style={inp}
-                  onFocus={e => (e.target.style.borderColor = '#00aff0')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
+                  onFocus={e => (e.target.style.borderColor = '#64e3a1')} onBlur={e => (e.target.style.borderColor = '#e0e0e0')} />
               </div>
             </div>
 
@@ -219,7 +219,7 @@ export default function BulkUploadClient({ categories }: { categories: Category[
           border: '2px dashed #d0d0d0', background: 'none', fontSize: 14,
           fontWeight: 700, color: '#aaa', cursor: 'pointer',
         }}
-          onMouseOver={e => { e.currentTarget.style.borderColor = '#00aff0'; e.currentTarget.style.color = '#00aff0'; }}
+          onMouseOver={e => { e.currentTarget.style.borderColor = '#64e3a1'; e.currentTarget.style.color = '#64e3a1'; }}
           onMouseOut={e => { e.currentTarget.style.borderColor = '#d0d0d0'; e.currentTarget.style.color = '#aaa'; }}>
           + Add Another Post ({rows.length}/10)
         </button>
@@ -230,7 +230,7 @@ export default function BulkUploadClient({ categories }: { categories: Category[
         <button onClick={handleSubmit} disabled={loading || filledRows.length === 0}
           style={{
             padding: '13px 36px', borderRadius: 10, border: 'none',
-            background: '#00aff0', color: '#fff', fontSize: 15, fontWeight: 800,
+            background: '#64e3a1', color: '#fff', fontSize: 15, fontWeight: 800,
             cursor: loading || filledRows.length === 0 ? 'not-allowed' : 'pointer',
             opacity: loading || filledRows.length === 0 ? 0.6 : 1,
             boxShadow: '0 2px 12px rgba(0,175,240,0.3)',
